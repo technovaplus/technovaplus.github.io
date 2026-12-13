@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NRC Tech Pulse — Global Tech News, AI Updates, Android & iOS Guides, Cybersecurity Tips, and Smart Mobile Productivity Apps by NRC Periya Developers.">
+    <meta name="keywords" content="Tech News, AI Tools, Android Tips, Cybersecurity, PDF Scanner, QR Code Safety, Mobile Productivity">
+    <meta name="author" content="NRC Periya Developers">
+    <title>NRC Tech Pulse — Global Tech & Mobile News</title>
+
+    <!-- Google AdSense Verification Code: Paste your AdSense script below once generated -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+    <style>
+        :root {
+            --bg-primary: #0B1120;
+            --bg-secondary: #111827;
+            --bg-card: #1E293B;
+            --border-color: #334155;
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --accent-blue: #38BDF8;
+            --accent-indigo: #2563EB;
+            --accent-green: #10B981;
+            --accent-amber: #F59E0B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.65;
+        }
+
+        a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #0284C7, #2563EB);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            color: #FFF;
+        }
+
+        .brand-text h1 {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: #FFF;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: var(--accent-blue);
+            display: block;
+            font-weight: 600;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--bg-card);
+            color: #FFF;
+            border-color: var(--border-color);
+        }
+
+        .nav-btn.active {
+            color: var(--accent-blue);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 28px 20px 60px;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+            border: 1px solid #1D4ED8;
+            border-radius: 22px;
+            padding: 36px 28px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .hero-content {
+            max-width: 680px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero h2 {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #CBD5E1;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284C7, #2563EB);
+            color: #FFF;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.75);
+            color: #FFF;
+            border: 1px solid var(--border-color);
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Filter & Search Bar */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cat-pill {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cat-pill.active, .cat-pill:hover {
+            background: var(--accent-indigo);
+            color: #FFF;
+            border-color: var(--accent-indigo);
+        }
+
+        .search-box input {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #FFF;
+            padding: 9px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            width: 260px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        /* Articles Grid */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        @media (max-width: 920px) {
+            .articles-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 620px) {
+            .articles-grid { grid-template-columns: 1fr; }
+            .hero h2 { font-size: 24px; }
+            .search-box input { width: 100%; }
+        }
+
+        .article-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+        }
+
+        .card-banner {
+            height: 145px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .card-cat {
+            align-self: flex-start;
+            background: rgba(15, 23, 42, 0.75);
+            color: #FFF;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .card-icon {
+            font-size: 36px;
+            align-self: flex-end;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #FFF;
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+
+        .card-excerpt {
+            font-size: 14px;
+            color: #CBD5E1;
+            margin-bottom: 18px;
+            flex: 1;
+        }
+
+        .read-more-btn {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-blue);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .read-more-btn:hover {
+            background: var(--accent-blue);
+            color: #0B1120;
+        }
+
+        /* Full Article Reader View */
+        .reader-container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+        }
+
+        .back-btn {
+            background: var(--bg-primary);
+            color: var(--accent-blue);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .reader-title {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .reader-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 22px;
+        }
+
+        .reader-content h3 {
+            font-size: 20px;
+            color: var(--accent-blue);
+            margin: 22px 0 10px;
+        }
+
+        .reader-content p {
+            color: #E2E8F0;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .reader-content ul {
+            margin: 12px 0 18px 22px;
+            color: #E2E8F0;
+        }
+
+        .reader-content li {
+            margin-bottom: 8px;
+        }
+
+        /* Apps Showcase */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 960px) {
+            .apps-grid { grid-template-columns: 1fr; }
+        }
+
+        .app-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .app-badge-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .app-features {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12px;
+            color: #CBD5E1;
+        }
+
+        .app-features li {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border-color);
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .app-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Content Pages (About, Privacy, Terms, Contact) */
+        .doc-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .doc-card h2 {
+            font-size: 26px;
+            margin-bottom: 14px;
+            color: #FFF;
+        }
+
+        .doc-card h3 {
+            font-size: 18px;
+            margin: 22px 0 8px;
+            color: var(--accent-blue);
+        }
+
+        .doc-card p, .doc-card li {
+            color: #CBD5E1;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .doc-card ul {
+            margin-left: 20px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: #FFF;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-status {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--accent-green);
+            color: #6EE7B7;
+            font-size: 14px;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 34px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header>
+        <div class="nav-container">
+            <div class="brand" onclick="switchPage('news')">
+                <div class="brand-logo">NRC</div>
+                <div class="brand-text">
+                    <h1>NRC Tech Pulse</h1>
+                    <span>Global Tech & Mobile News</span>
+                </div>
+            </div>
+
+            <nav>
+                <button class="nav-btn active" data-page="news" onclick="switchPage('news')">Tech News</button>
+                <button class="nav-btn" data-page="apps" onclick="switchPage('apps')">Our Apps & Games</button>
+                <button class="nav-btn" data-page="about" onclick="switchPage('about')">About Us</button>
+                <button class="nav-btn" data-page="privacy" onclick="switchPage('privacy')">Privacy Policy</button>
+                <button class="nav-btn" data-page="terms" onclick="switchPage('terms')">Terms</button>
+                <button class="nav-btn" data-page="contact" onclick="switchPage('contact')">Contact</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. TECH NEWS HOME SECTION -->
+        <section id="page-news" class="page-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-tag">GLOBAL TECHNOLOGY & MOBILE GUIDES</span>
+                    <h2>Daily Insights on AI, Android, Cybersecurity & Smart Tools</h2>
+                    <p>Stay ahead with practical tech tutorials, digital safety alerts, and productivity workflows designed for modern smartphone users worldwide.</p>
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="switchPage('apps')">Explore Our Android Apps →</button>
+                        <button class="btn-secondary" onclick="switchPage('about')">About Our Studio</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Filters & Search -->
+            <div class="controls-bar">
+                <div class="categories">
+                    <button class="cat-pill active" onclick="filterCategory('All', this)">All Topics</button>
+                    <button class="cat-pill" onclick="filterCategory('Cybersecurity', this)">Cybersecurity</button>
+                    <button class="cat-pill" onclick="filterCategory('AI & Future', this)">AI & Future</button>
+                    <button class="cat-pill" onclick="filterCategory('Mobile & OS', this)">Mobile & OS</button>
+                    <button class="cat-pill" onclick="filterCategory('How-To Guides', this)">How-To Guides</button>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search tech articles..." onkeyup="renderArticles()">
+                </div>
+            </div>
+
+            <!-- Articles Grid -->
+            <div id="articlesContainer" class="articles-grid"></div>
+        </section>
+
+        <!-- 2. FULL ARTICLE READER VIEW -->
+        <section id="page-reader" class="page-section">
+            <div class="reader-container">
+                <button class="back-btn" onclick="switchPage('news')">← Back to All Tech News</button>
+                <div id="readerBody"></div>
+            </div>
+        </section>
+
+        <!-- 3. OUR MOBILE APPS & GAMES SECTION -->
+        <section id="page-apps" class="page-section">
+            <div class="doc-card" style="max-width: 1180px;">
+                <h2>Official Android Apps & Games by NRC Periya Developers</h2>
+                <p>Explore our lightweight, privacy-focused utility applications and exciting offline mobile adventure games crafted in Kerala, India.</p>
+
+                <div class="apps-grid">
+                    <!-- App 1: QR & Barcode Scanner Advanced -->
+                    <div class="app-box">
+                        <div>
+                            <div class="app-header">
+                                <div class="app-badge-icon" style="background: #061E63; border: 1.5px solid #00E5FF;">
+                                    <svg width="72" height="72" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="200" height="200" fill="#061E63"/>
+                                        <path d="M32 54V28H58" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+                                        <path d="M142 28H168V54" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+                                        <path d="M168 124V150H142" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+                                        <path d="M58 150H32V124" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+                                        <rect x="46" y="40" width="32" height="32" stroke="#FFFFFF" stroke-width="5"/>
+                                        <rect x="56" y="50" width="12" height="12" fill="#FFFFFF"/>
+                                        <rect x="122" y="40" width="32" height="32" stroke="#FFFFFF" stroke-width="5"/>
+                                        <rect x="132" y="50" width="12" height="12" fill="#FFFFFF"/>
+                                        <rect x="46" y="106" width="32" height="32" stroke="#FFFFFF" stroke-width="5"/>
+                                        <rect x="56" y="116" width="12" height="12" fill="#FFFFFF"/>
+                                        <rect x="88" y="42" width="8" height="8" fill="#FFFFFF"/>
+                                        <rect x="104" y="42" width="8" height="16" fill="#FFFFFF"/>
+                                        <rect x="88" y="62" width="16" height="8" fill="#FFFFFF"/>
+                                        <rect x="46" y="82" width="16" height="8" fill="#FFFFFF"/>
+                                        <rect x="72" y="82" width="24" height="8" fill="#FFFFFF"/>
+                                        <rect x="112" y="82" width="20" height="8" fill="#FFFFFF"/>
+                                        <rect x="142" y="82" width="12" height="14" fill="#FFFFFF"/>
+                                        <rect x="88" y="106" width="12" height="12" fill="#FFFFFF"/>
+                                        <rect x="112" y="106" width="16" height="8" fill="#FFFFFF"/>
+                                        <rect x="138" y="106" width="16" height="16" fill="#FFFFFF"/>
+                                        <rect x="88" y="128" width="24" height="10" fill="#FFFFFF"/>
+                                        <rect x="122" y="128" width="14" height="10" fill="#FFFFFF"/>
+                                        <rect x="26" y="76" width="148" height="28" rx="4" fill="#092B82" fill-opacity="0.92" stroke="#00E5FF" stroke-width="1"/>
+                                        <line x1="16" y1="90" x2="184" y2="90" stroke="#FF8A00" stroke-width="4" stroke-linecap="round"/>
+                                        <line x1="22" y1="90" x2="178" y2="90" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round"/>
+                                        <text x="100" y="96" text-anchor="middle" fill="#FFFFFF" stroke="#D97706" stroke-width="0.8" font-family="sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.8">ADVANCED</text>
+                                        <text x="100" y="180" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="16.5" letter-spacing="1">QR SCANNER</text>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span style="display:inline-block; background:rgba(16,185,129,0.2); color:#6EE7B7; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:4px;">AVAILABLE NOW</span>
+                                    <h3 style="margin:0; color:#FFF; font-size:17px;">QR & Barcode Scanner Advanced</h3>
+                                    <span style="font-size:11px; color:#38BDF8;">com.nrc.qrcodescanner • Free</span>
+                                </div>
+                            </div>
+                            <p style="font-size:13.5px; margin-top:12px;">A super-fast, lightweight QR Code and Barcode scanner powered by Google ML Kit and CameraX. Instantly scan UPI payment codes, Wi-Fi passwords, and product barcodes from camera or gallery—or generate custom QR codes offline.</p>
+                            <ul class="app-features" style="margin-top:12px;">
+                                <li>✓ Live Camera Scan</li>
+                                <li>✓ Gallery Image Scan</li>
+                                <li>✓ Wi-Fi & Link QR Maker</li>
+                                <li>✓ Flash & Zoom Control</li>
+                                <li>✓ Offline Scan History</li>
+                            </ul>
+                        </div>
+                        <div class="app-links">
+                            <a href="https://www.phonepeappstore.com/apps/tools/qr-code-scanner-advanced/com.nrc.qrcodescanner/?page=details&id=com.nrc.qrcodescanner" target="_blank" rel="noopener" class="btn-primary" style="width:100%; justify-content:center;">📲 Download on Indus Appstore</a>
+                            <a href="https://nrcperiya.netlify.app/privacy-qr.html" target="_blank" rel="noopener" class="btn-secondary" style="width:100%; text-align:center;">🛡️ Privacy Policy ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- App 2: DocScan HD -->
+                    <div class="app-box">
+                        <div>
+                            <div class="app-header">
+                                <div class="app-badge-icon" style="background: linear-gradient(135deg, #0D9488 0%, #059669 100%);">
+                                    <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M26 16H60L76 32V80C76 83.3137 73.3137 86 70 86H26C22.6863 86 20 83.3137 20 80V22C20 18.6863 22.6863 16 26 16Z" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+                                        <path d="M58 16V34H76" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round"/>
+                                        <line x1="32" y1="48" x2="64" y2="48" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                                        <line x1="32" y1="62" x2="64" y2="62" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                                        <line x1="32" y1="74" x2="50" y2="74" stroke="#A7F3D0" stroke-width="5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span style="display:inline-block; background:rgba(245,158,11,0.2); color:#FCD34D; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:4px;">COMING SOON</span>
+                                    <h3 style="margin:0; color:#FFF; font-size:17px;">DocScan HD: All-in-One PDF & ID Maker</h3>
+                                    <span style="font-size:11px; color:#38BDF8;">com.nrc.docscanhd • Free</span>
+                                </div>
+                            </div>
+                            <p style="font-size:13.5px; margin-top:12px;">Turn your Android smartphone into a professional pocket document scanner. Scan receipts, notes, and create print-ready 2-in-1 ID cards on a single A4 PDF page with offline OCR text extraction and e-signature tools.</p>
+                            <ul class="app-features" style="margin-top:12px;">
+                                <li>✓ HD Document Scanner</li>
+                                <li>✓ 2-in-1 ID Card Maker</li>
+                                <li>✓ Image to PDF</li>
+                                <li>✓ Offline OCR Text</li>
+                                <li>✓ E-Signature Pad</li>
+                            </ul>
+                        </div>
+                        <div class="app-links">
+                            <div style="width:100%; background:rgba(15,23,42,0.8); border:1px dashed #475569; padding:10px; border-radius:10px; text-align:center; font-size:12px; color:#94A3B8; font-weight:700;">🚀 Launching Soon on App Stores</div>
+                            <a href="https://nrcperiya.netlify.app/privacy-docscan.html" target="_blank" rel="noopener" class="btn-secondary" style="width:100%; text-align:center;">🛡️ Privacy Policy ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Game 1: Cycle Safari -->
+                    <div class="app-box" style="border-color: rgba(16, 185, 129, 0.45);">
+                        <div>
+                            <div class="app-header">
+                                <div class="app-badge-icon">
+                                    <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <defs>
+                                            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0%" stop-color="#38BDF8"/>
+                                                <stop offset="65%" stop-color="#FDE047"/>
+                                                <stop offset="100%" stop-color="#22C55E"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <rect width="100" height="100" fill="url(#skyGrad)"/>
+                                        <circle cx="76" cy="24" r="10" fill="#FEF08A"/>
+                                        <path d="M0 68 Q 30 48 60 64 T 100 58 L 100 100 L 0 100 Z" fill="#15803D"/>
+                                        <path d="M0 78 Q 45 64 100 76 L 100 100 L 0 100 Z" fill="#92400E"/>
+                                        <circle cx="32" cy="68" r="12" stroke="#FFFFFF" stroke-width="3.5" fill="#0F172A"/>
+                                        <circle cx="68" cy="68" r="12" stroke="#FFFFFF" stroke-width="3.5" fill="#0F172A"/>
+                                        <path d="M32 68 L 46 50 L 62 50 L 68 68 M 46 50 L 52 68 L 32 68 M 62 50 L 59 42 L 66 42" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span style="display:inline-block; background:rgba(249,115,22,0.2); color:#FDBA74; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:4px;">🎮 UPCOMING GAME</span>
+                                    <h3 style="margin:0; color:#FFF; font-size:17px;">Cycle Safari: Hill & Village Ride</h3>
+                                    <span style="font-size:11px; color:#6EE7B7;">com.nrc.cyclesafari • Arcade & Adventure</span>
+                                </div>
+                            </div>
+                            <p style="font-size:13.5px; margin-top:12px;">Experience an exciting cycling adventure across lush green hills, wooden village bridges, and scenic countryside trails! Balance your mountain bike over steep slopes, collect coins, and unlock cool cycles in this offline physics ride game.</p>
+                            <ul class="app-features" style="margin-top:12px;">
+                                <li>✓ Hill & Village Trails</li>
+                                <li>✓ Wooden Bridges & Slopes</li>
+                                <li>✓ Coins & Bike Upgrades</li>
+                                <li>✓ Lush Kerala Scenery</li>
+                                <li>✓ 100% Offline Gameplay</li>
+                            </ul>
+                        </div>
+                        <div class="app-links">
+                            <div style="width:100%; background:rgba(16,185,129,0.12); border:1px dashed #10B981; padding:10px; border-radius:10px; text-align:center; font-size:12px; color:#6EE7B7; font-weight:700;">🚴‍♂️ In Development — Coming Soon to App Stores</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT US PAGE -->
+        <section id="page-about" class="page-section">
+            <div class="doc-card">
+                <h2>About NRC Tech Pulse & NRC Periya Developers</h2>
+                <p>Welcome to <strong>NRC Tech Pulse</strong>, an independent global technology publication and mobile software studio operated by <strong>NRC Periya Developers</strong>.</p>
+                <h3>Our Mission</h3>
+                <p>Our goal is to make modern technology simple, accessible, and safe for everyday users around the world. Through our daily editorial coverage, we break down complex topics in artificial intelligence, mobile operating systems, cybersecurity threats, and digital document workflows into clear, actionable guides.</p>
+                <h3>What We Cover</h3>
+                <ul>
+                    <li><strong>Artificial Intelligence & Productivity:</strong> Practical ways to use AI tools responsibly in education, business, and daily life.</li>
+                    <li><strong>Mobile Ecosystems (Android & iOS):</strong> Operating system updates, hidden productivity features, and battery/performance optimization.</li>
+                    <li><strong>Cybersecurity & Digital Safety:</strong> Protecting personal data against phishing links, malicious QR codes, and unsafe public networks.</li>
+                    <li><strong>Offline Mobile Utilities:</strong> Developing privacy-first Android applications that process documents and barcodes locally on your device.</li>
+                </ul>
+                <h3>Editorial Standards</h3>
+                <p>Every guide and news article published on NRC Tech Pulse is researched and written to provide genuine, accurate value to readers. We do not publish misleading clickbait or unverified software claims.</p>
+            </div>
+        </section>
+
+        <!-- 5. PRIVACY POLICY PAGE (GOOGLE ADSENSE COMPLIANT) -->
+        <section id="page-privacy" class="page-section">
+            <div class="doc-card">
+                <h2>Privacy Policy</h2>
+                <p><strong>Last Updated:</strong> December 2026</p>
+                <p>At <strong>NRC Tech Pulse</strong> (operated by NRC Periya Developers), accessible from our official GitHub Pages portal, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by NRC Tech Pulse and how we use it.</p>
+
+                <h3>1. Log Files & Analytics</h3>
+                <p>NRC Tech Pulse follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.</p>
+
+                <h3>2. Cookies and Web Beacons</h3>
+                <p>Like any other website, NRC Tech Pulse uses "cookies". These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.</p>
+
+                <h3>3. Google DoubleClick DART Cookie & Google AdSense</h3>
+                <p>Google is one of the third-party vendors on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to our website and other sites on the internet. However, visitors may choose to decline the use of DART cookies by visiting the Google ad and content network Privacy Policy at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">https://policies.google.com/technologies/ads</a>.</p>
+
+                <h3>4. Advertising Partners Privacy Policies</h3>
+                <p>Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on NRC Tech Pulse, which are sent directly to users' browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.</p>
+                <p>Note that NRC Tech Pulse has no access to or control over these cookies that are used by third-party advertisers.</p>
+
+                <h3>5. Children's Information</h3>
+                <p>NRC Tech Pulse does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will promptly remove such information.</p>
+
+                <h3>6. Contact Us</h3>
+                <p>If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us via email at <strong>nrcperiyadevelopers@gmail.com</strong>.</p>
+            </div>
+        </section>
+
+        <!-- 6. TERMS & CONDITIONS PAGE -->
+        <section id="page-terms" class="page-section">
+            <div class="doc-card">
+                <h2>Terms and Conditions</h2>
+                <p><strong>Effective Date:</strong> December 2026</p>
+                <p>By accessing this website (<strong>NRC Tech Pulse</strong>), you accept these terms and conditions in full. Do not continue to use NRC Tech Pulse if you do not accept all of the terms and conditions stated on this page.</p>
+
+                <h3>1. Intellectual Property Rights</h3>
+                <p>Unless otherwise stated, NRC Periya Developers and/or its licensors own the intellectual property rights for all original articles, tutorials, graphics, and software descriptions published on NRC Tech Pulse. All intellectual property rights are reserved.</p>
+
+                <h3>2. Informational Purpose Only</h3>
+                <p>All technology articles, tutorials, and cybersecurity tips published on this site are provided for general educational and informational purposes only. While we strive to keep information accurate and up to date, software interfaces and OS settings may change over time.</p>
+
+                <h3>3. External Links & Third-Party Ads</h3>
+                <p>Our website may contain links to external app stores, official developer resources, and third-party advertisements (such as Google AdSense). We do not endorse or assume responsibility for the content or practices of third-party external websites.</p>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT US PAGE -->
+        <section id="page-contact" class="page-section">
+            <div class="doc-card">
+                <h2>Contact Us</h2>
+                <p>Have a tech tip, editorial feedback, business inquiry, or support question regarding our Android apps? Reach out to our team anytime.</p>
+                <p><strong>Official Support Email:</strong> <a href="mailto:nrcperiyadevelopers@gmail.com">nrcperiyadevelopers@gmail.com</a><br>
+                <strong>Developer Studio:</strong> NRC Periya Developers</p>
+
+                <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                    <input type="text" id="contactName" placeholder="Your Full Name" required>
+                    <input type="email" id="contactEmail" placeholder="Your Email Address" required>
+                    <input type="text" id="contactSubject" placeholder="Subject (e.g., Tech News Tip / App Support)" required>
+                    <textarea id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea>
+                    <button type="submit" class="btn-primary" style="align-self: flex-start;">Send Message</button>
+                    <div id="formStatus" class="form-status">Thank you! Your message has been prepared. You can also email us directly at nrcperiyadevelopers@gmail.com.</div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color:#FFF;">NRC Tech Pulse</strong>
+                <p style="font-size:13px; color:var(--text-secondary); margin-top:4px;">© 2026 NRC Periya Developers. All Rights Reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a onclick="switchPage('news')">Tech News</a>
+                <a onclick="switchPage('apps')">Our Apps & Games</a>
+                <a onclick="switchPage('about')">About Us</a>
+                <a onclick="switchPage('privacy')">Privacy Policy</a>
+                <a onclick="switchPage('terms')">Terms & Conditions</a>
+                <a onclick="switchPage('contact')">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 6 Global SEO Tech Articles Data
+        const articles = [
+            {
+                id: 1,
+                category: "Cybersecurity",
+                title: "What Is Quishing? How to Spot Fake QR Code Scams in 2026",
+                date: "December 14, 2026 • 4 min read",
+                icon: "🛡️",
+                gradient: "linear-gradient(135deg, #1E3A8A, #0F172A)",
+                excerpt: "Cybercriminals are increasingly placing malicious QR stickers over public parking meters, restaurant menus, and payment stands. Learn how to verify QR links before tapping.",
+                content: `
+                    <p>QR codes have become an essential part of everyday digital life—from contactless restaurant menus and digital transit tickets to instant peer-to-peer payments. However, security researchers worldwide have reported a sharp rise in <strong>"Quishing" (QR Code Phishing)</strong>.</p>
+                    <h3>How QR Code Phishing Works</h3>
+                    <p>Unlike traditional phishing emails where spam filters can inspect suspicious URLs, a QR code hides the destination web address inside a graphic pattern. Attackers print malicious QR stickers and place them directly on top of legitimate QR codes at EV charging stations, parking meters, or delivery packages.</p>
+                    <h3>5 Simple Rules to Stay Safe</h3>
+                    <ul>
+                        <li><strong>Always Preview the URL First:</strong> Use a dedicated QR scanner that displays the full web address before automatically opening your browser.</li>
+                        <li><strong>Check for Physical Tampering:</strong> Before scanning a QR code in a public place, run your finger over it to ensure a fake sticker hasn't been pasted over the original sign.</li>
+                        <li><strong>Beware of Shortened Links:</strong> Be extra cautious when a payment or login QR code redirects through unknown URL shorteners.</li>
+                        <li><strong>Never Enter Passwords After Scanning:</strong> Legitimate public QR codes rarely ask you to log into your bank or email account immediately.</li>
+                        <li><strong>Keep Your Phone Updated:</strong> Modern Android and iOS security patches block many known malicious domains automatically.</li>
+                    </ul>
+                    <p>By taking two extra seconds to inspect the decoded text or URL before opening it, you can completely protect your personal accounts from QR-based scams.</p>
+                `
+            },
+            {
+                id: 2,
+                category: "AI & Future",
+                title: "On-Device AI vs. Cloud AI: Why Offline Processing Is the Future of Mobile Privacy",
+                date: "December 13, 2026 • 5 min read",
+                icon: "🤖",
+                gradient: "linear-gradient(135deg, #065F46, #0F172A)",
+                excerpt: "Modern smartphones now pack dedicated neural engines capable of running OCR, document edge detection, and language models locally without sending your files to external servers.",
+                content: `
+                    <p>For the past few years, almost every smart feature on a smartphone required an active internet connection to send data to a remote cloud server. Today, a major shift is underway: <strong>On-Device AI</strong> is bringing high-speed intelligence directly onto your phone's processor.</p>
+                    <h3>Why Local Processing Matters</h3>
+                    <p>When you scan a sensitive tax document, medical prescription, or personal ID card using a cloud-based app, that image travels across the internet to an external server. With on-device machine learning, every pixel stays strictly inside your phone's local storage.</p>
+                    <h3>Key Benefits of Offline Mobile AI</h3>
+                    <ul>
+                        <li><strong>Zero Data Exposure:</strong> Personal documents and scanned text never leave your smartphone, eliminating server breach risks.</li>
+                        <li><strong>Instant Zero-Latency Speed:</strong> Without waiting for uploads and downloads, edge detection and Optical Character Recognition (OCR) happen in milliseconds.</li>
+                        <li><strong>Works Anywhere:</strong> Whether you are on an airplane, inside a basement office, or traveling abroad without roaming data, offline tools work reliably.</li>
+                    </ul>
+                    <p>As mobile chips continue to evolve, privacy-conscious users are increasingly choosing local-first apps for scanning, barcode reading, and daily document management.</p>
+                `
+            },
+            {
+                id: 3,
+                category: "How-To Guides",
+                title: "How to Combine Front and Back of an ID Card onto a Single A4 Page on Android",
+                date: "December 12, 2026 • 3 min read",
+                icon: "🪪",
+                gradient: "linear-gradient(135deg, #1D4ED8, #1E293B)",
+                excerpt: "Stop wasting paper or struggling with desktop photo editors. Here is the fastest way to align both sides of any ID card onto one clean, print-ready A4 PDF.",
+                content: `
+                    <p>Whether you are applying for a new bank account, university admission, travel visa, or employment verification, institutions almost always ask for both the front and back of your identification card on a single page.</p>
+                    <h3>The Problem with Regular Camera Photos</h3>
+                    <p>Taking two separate photos with your phone's default camera leaves dark shadows, tilted angles, and huge file sizes that often get rejected by online upload portals.</p>
+                    <h3>Step-by-Step Mobile Workflow</h3>
+                    <ul>
+                        <li><strong>Step 1:</strong> Place your ID card on a flat, well-lit surface with a contrasting background.</li>
+                        <li><strong>Step 2:</strong> Open a dedicated 2-in-1 ID Card scanner mode on your phone and capture the front side first. Auto-crop will straighten the edges automatically.</li>
+                        <li><strong>Step 3:</strong> Flip the card over and capture the back side in the second frame.</li>
+                        <li><strong>Step 4:</strong> Export the layout directly as a standard A4 PDF. Both sides will be neatly centered and proportioned for instant printing or digital upload.</li>
+                    </ul>
+                    <p>This workflow saves printing paper, improves readability, and ensures your document looks crisp and professional.</p>
+                `
+            },
+            {
+                id: 4,
+                category: "Mobile & OS",
+                title: "7 Hidden Android Settings That Dramatically Improve Battery Life Without Losing Performance",
+                date: "December 11, 2026 • 4 min read",
+                icon: "🔋",
+                gradient: "linear-gradient(135deg, #7C2D12, #0F172A)",
+                excerpt: "Background location pings, unused Wi-Fi scanning, and unoptimized social apps drain up to 30% of your daily battery. Change these seven settings in two minutes.",
+                content: `
+                    <p>Even flagship smartphones with massive 5,000mAh batteries can struggle to last a full day when background services run unchecked. Fortunately, Android includes built-in controls that let you stop silent battery drain without slowing down your phone.</p>
+                    <h3>Top 7 Battery-Saving Tweaks</h3>
+                    <ul>
+                        <li><strong>1. Disable Background Wi-Fi & Bluetooth Scanning:</strong> Go to <em>Settings → Location → Location Services</em> and turn off Wi-Fi and Bluetooth scanning when not needed.</li>
+                        <li><strong>2. Enable Adaptive Battery:</strong> Let Android learn which apps you rarely open so it can restrict their background wake-ups.</li>
+                        <li><strong>3. Switch to True Dark Mode:</strong> On OLED and AMOLED screens, dark pixels turn off completely, saving significant power during reading and browsing.</li>
+                        <li><strong>4. Restrict High-Drain Social Apps:</strong> Long-press heavy social media apps, open <em>App Info → Battery</em>, and select <em>Restricted</em> if you don't need instant background sync.</li>
+                        <li><strong>5. Reduce Screen Timeout to 30 Seconds:</strong> Preventing your display from staying awake on a desk saves hours of standby battery every week.</li>
+                        <li><strong>6. Turn Off 5G Auto-Switching in Weak Areas:</strong> When 5G coverage is weak, your modem boosts power constantly; switching to 4G/LTE indoors stabilizes battery life.</li>
+                        <li><strong>7. Use Lightweight Native Utilities:</strong> Avoid bloated all-in-one apps that run persistent background services when simple offline tools do the job cleanly.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 5,
+                category: "How-To Guides",
+                title: "How to Reduce PDF File Size Below 100KB Without Losing Text Clarity",
+                date: "December 10, 2026 • 4 min read",
+                icon: "📉",
+                gradient: "linear-gradient(135deg, #4C1D95, #0F172A)",
+                excerpt: "Online job portals, scholarship forms, and government websites often enforce strict 100KB or 200KB upload limits. Learn how smart PDF compression keeps text sharp.",
+                content: `
+                    <p>One of the most frustrating messages when submitting an online application is: <em>"File size exceeds maximum limit of 100KB."</em> Raw smartphone camera scans can easily reach 3MB to 5MB per page because of high megapixel sensors.</p>
+                    <h3>Why Standard Resizing Blurs Text</h3>
+                    <p>Simply lowering image resolution indiscriminately makes small text pixelated and unreadable. Modern PDF compression works differently—it optimizes color depth, removes redundant metadata, and applies black-and-white document contrast filters so letters stay crisp while file size drops by over 90%.</p>
+                    <h3>Best Practices for Small, Sharp PDFs</h3>
+                    <ul>
+                        <li><strong>Crop Out Empty Desk Space:</strong> Always trim margins tightly around the paper edges before saving.</li>
+                        <li><strong>Use Document / Grayscale Filter:</strong> Removing unnecessary background color tints dramatically shrinks file size while boosting text contrast.</li>
+                        <li><strong>Compress Offline on Your Phone:</strong> Use an offline PDF compressor tool to adjust quality levels until your file hits the exact KB target required by the portal.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 6,
+                category: "Mobile & OS",
+                title: "How to Scan a QR Code from a Screenshot on Your Phone Without a Second Device",
+                date: "December 9, 2026 • 3 min read",
+                icon: "📲",
+                gradient: "linear-gradient(135deg, #0369A1, #0F172A)",
+                excerpt: "Received an event ticket, payment QR, or Wi-Fi pass inside a chat message? You don't need another phone to scan it—here is how gallery QR decoding works.",
+                content: `
+                    <p>We have all been in that situation: someone sends you a QR code on WhatsApp, Telegram, or email, and you wonder how to point your phone's camera at your own screen.</p>
+                    <h3>Scanning Directly from Your Photo Gallery</h3>
+                    <p>You never need a second device to scan a QR code saved on your phone. Modern barcode vision libraries can read QR codes, EAN product barcodes, and digital passes directly from stored PNG or JPG screenshots.</p>
+                    <h3>Quick 3-Step Method</h3>
+                    <ul>
+                        <li><strong>Step 1:</strong> Save the image or take a quick screenshot of the QR code displayed on your screen.</li>
+                        <li><strong>Step 2:</strong> Open your QR scanner app and tap <strong>"Scan from Gallery"</strong>.</li>
+                        <li><strong>Step 3:</strong> Select the screenshot—the decoder will instantly extract the link, Wi-Fi password, or contact card so you can copy or open it safely.</li>
+                    </ul>
+                    <p>This simple trick works offline and takes less than three seconds.</p>
+                `
+            }
+        ];
+
+        let currentCategory = 'All';
+
+        function switchPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById('page-' + pageName);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.page === pageName);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterCategory(category, btnElement) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(pill => pill.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderArticles();
+        }
+
+        function renderArticles() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const container = document.getElementById('articlesContainer');
+
+            const filtered = articles.filter(art => {
+                const matchesCat = currentCategory === 'All' || art.category === currentCategory;
+                const matchesSearch = art.title.toLowerCase().includes(query) ||
+                                      art.excerpt.toLowerCase().includes(query) ||
+                                      art.category.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding:40px; color:#94A3B8;">No articles found matching your search.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(art => `
+                <article class="article-card">
+                    <div class="card-banner" style="background: ${art.gradient};">
+                        <span class="card-cat">${art.category}</span>
+                        <span class="card-icon">${art.icon}</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">${art.date}</div>
+                        <h3 class="card-title">${art.title}</h3>
+                        <p class="card-excerpt">${art.excerpt}</p>
+                        <button class="read-more-btn" onclick="openArticle(${art.id})">Read Full Article →</button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openArticle(id) {
+            const art = articles.find(a => a.id === id);
+            if (!art) return;
+
+            document.getElementById('readerBody').innerHTML = `
+                <span class="hero-tag">${art.category}</span>
+                <h1 class="reader-title">${art.title}</h1>
+                <div class="reader-meta">Published by <strong>NRC Tech Pulse Editorial</strong> • ${art.date}</div>
+                <div class="reader-content">
+                    ${art.content}
+                </div>
+            `;
+
+            switchPage('reader');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            document.getElementById('formStatus').style.display = 'block';
+            window.location.href = `mailto:nrcperiyadevelopers@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("From: " + name + "\n\n" + message)}`;
+        }
+
+        // Initial render
+        renderArticles();
+    </script>
+</body>
+</html>
