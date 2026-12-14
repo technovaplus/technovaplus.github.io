@@ -26,7 +26,7 @@
             --text-primary: #0F172A;
             --text-secondary: #475569;
             --text-muted: #64748B;
-            --brand-primary: #00A562; /* Editorial Tech Green accent */
+            --brand-primary: #00A562;
             --brand-dark: #00824D;
             --accent-blue: #0284C7;
             --accent-indigo: #2563EB;
@@ -280,27 +280,35 @@
             }
         }
 
+        /* Real Photo Media Containers with Clean Slate Gradient Fallback */
         .lead-visual {
-            height: 250px;
+            height: 270px;
             border-radius: 14px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
             margin-bottom: 18px;
             position: relative;
             overflow: hidden;
-            transition: transform 0.2s ease;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
         }
 
-        .lead-story:hover .lead-visual {
-            transform: scale(1.01);
+        .lead-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .lead-story:hover .lead-visual img {
+            transform: scale(1.03);
         }
 
         .visual-badge {
-            align-self: flex-start;
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(4px);
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            z-index: 2;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(6px);
             color: #FFFFFF;
             font-size: 11px;
             font-weight: 800;
@@ -308,12 +316,6 @@
             text-transform: uppercase;
             padding: 5px 11px;
             border-radius: 6px;
-        }
-
-        .visual-icon {
-            font-size: 56px;
-            align-self: flex-end;
-            filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
         }
 
         .cat-kicker {
@@ -378,6 +380,10 @@
             padding: 13px 0;
             border-bottom: 1px solid var(--border-light);
             cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
             transition: transform 0.15s ease;
         }
 
@@ -391,12 +397,29 @@
         }
 
         .side-headline-item h3 {
-            font-size: 16.5px;
+            font-size: 15.5px;
             font-weight: 800;
             line-height: 1.32;
             color: var(--text-primary);
-            margin: 4px 0 6px;
+            margin: 3px 0 5px;
             transition: color 0.15s ease;
+        }
+
+        .side-mini-thumb {
+            width: 76px;
+            height: 62px;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, #1E293B, #334155);
+            margin-top: 4px;
+        }
+
+        .side-mini-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         /* Filter & Search Controls */
@@ -506,7 +529,7 @@
             border-radius: 16px;
             padding: 18px;
             display: grid;
-            grid-template-columns: 200px 1fr;
+            grid-template-columns: 220px 1fr;
             gap: 20px;
             align-items: center;
             cursor: pointer;
@@ -531,18 +554,23 @@
         }
 
         .feed-thumb {
-            height: 136px;
+            height: 146px;
             border-radius: 12px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
             position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
         }
 
-        .feed-thumb-icon {
-            font-size: 34px;
-            align-self: flex-end;
+        .feed-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .feed-row:hover .feed-thumb img {
+            transform: scale(1.04);
         }
 
         .feed-content {
@@ -740,6 +768,40 @@
             padding-bottom: 18px;
             border-bottom: 1px solid var(--border-light);
             margin-bottom: 22px;
+        }
+
+        .reader-hero-photo {
+            width: 100%;
+            height: 320px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        }
+
+        @media (max-width: 620px) {
+            .reader-hero-photo {
+                height: 210px;
+            }
+        }
+
+        .reader-hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-credit {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #E2E8F0;
+            font-size: 11px;
+            padding: 3px 9px;
+            border-radius: 6px;
         }
 
         .reader-content h3 {
@@ -1045,7 +1107,7 @@
 
             <!-- Editorial Hero: Lead Story (Left) + Top Side Headlines (Right) -->
             <div class="editorial-hero" id="editorialHero">
-                <!-- Populated dynamically from articlesData[0..3] -->
+                <!-- Populated dynamically from articlesData[0..4] -->
             </div>
 
             <!-- Filter Pills & Search Bar -->
@@ -1389,7 +1451,8 @@
            1. Copy one { ... }, block below.
            2. Paste it at the VERY TOP of the `articlesData` array (right after `[`).
            3. Give it a unique `id` (e.g., 7, 8, 9...), update `category`, `title`,
-              `date`, `readTime`, `excerpt`, and `content`.
+              `date`, `readTime`, `image` (royalty-free Unsplash URL or local .jpg),
+              `excerpt`, and `content`.
            4. Save! It will automatically become the Main Lead Story & top of Latest News!
            ============================================================================ */
         const articlesData = [
@@ -1400,8 +1463,8 @@
                 author: "TechnovaPlus Editorial",
                 date: "December 14, 2026",
                 readTime: "5 min read",
-                icon: "🤖",
-                gradient: "linear-gradient(135deg, #065F46 0%, #059669 100%)",
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+                photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Next-generation smartphone chips now run OCR, document edge detection, and smart assistants completely offline—keeping sensitive files off external cloud servers.",
                 content: `
                     <p>For the past decade, almost every intelligent feature on a smartphone required an active internet connection to transmit data to a remote cloud server. Today, a decisive architectural shift is underway across the global mobile industry: <strong>On-Device AI</strong> is bringing high-speed machine learning directly onto your phone's local neural engine.</p>
@@ -1423,8 +1486,8 @@
                 author: "TechnovaPlus Security Desk",
                 date: "December 14, 2026",
                 readTime: "4 min read",
-                icon: "🛡️",
-                gradient: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)",
+                image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+                photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Security researchers warn that attackers are placing malicious QR stickers over public EV chargers, parking meters, and café menus. Here is how to verify every link safely.",
                 content: `
                     <p>QR codes have become a universal bridge between physical spaces and digital services—from contactless restaurant menus and transit passes to instant peer-to-peer payments. However, cybersecurity teams worldwide have flagged a surge in <strong>"Quishing" (QR Code Phishing)</strong>.</p>
@@ -1448,8 +1511,8 @@
                 author: "TechnovaPlus Guides",
                 date: "December 13, 2026",
                 readTime: "3 min read",
-                icon: "🪪",
-                gradient: "linear-gradient(135deg, #1D4ED8 0%, #3B82F6 100%)",
+                image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80",
+                photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Stop wasting paper or struggling with desktop image editors. Here is the fastest mobile workflow to align both sides of any ID card onto one clean, print-ready A4 sheet.",
                 content: `
                     <p>Whether you are submitting documents for a bank account, university admission, visa application, or onboarding verification, institutions routinely require both the front and back of your ID card arranged neatly on a single page.</p>
@@ -1472,8 +1535,8 @@
                 author: "TechnovaPlus Mobile Lab",
                 date: "December 12, 2026",
                 readTime: "4 min read",
-                icon: "🔋",
-                gradient: "linear-gradient(135deg, #B45309 0%, #D97706 100%)",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80",
+                photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Constant background Wi-Fi scanning, location pings, and unoptimized apps quietly drain up to 30% of daily battery. Adjust these seven built-in controls in two minutes.",
                 content: `
                     <p>Even modern smartphones equipped with 5,000mAh batteries can struggle to reach bedtime when background radios and unoptimized apps wake the processor repeatedly. Fortunately, Android includes built-in controls to curb silent drain without sacrificing everyday speed.</p>
@@ -1496,8 +1559,8 @@
                 author: "TechnovaPlus Guides",
                 date: "December 11, 2026",
                 readTime: "4 min read",
-                icon: "📉",
-                gradient: "linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%)",
+                image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
+                photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Online job applications, scholarship portals, and government forms often enforce strict 100KB or 200KB file size caps. Learn how document-aware compression keeps letters crisp.",
                 content: `
                     <p>Few error messages are more frustrating during an online application than: <em>"Uploaded file exceeds maximum allowed size of 100KB."</em> Uncompressed smartphone scans routinely weigh 3MB to 5MB per page due to high-resolution camera sensors.</p>
@@ -1518,8 +1581,8 @@
                 author: "TechnovaPlus Mobile Lab",
                 date: "December 10, 2026",
                 readTime: "3 min read",
-                icon: "📲",
-                gradient: "linear-gradient(135deg, #0369A1 0%, #0284C7 100%)",
+                image: "https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=1200&q=80",
+                photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Received an event ticket, payment QR, or Wi-Fi pass inside a chat message? Here is how built-in gallery QR decoding extracts links offline in seconds.",
                 content: `
                     <p>It happens every day: someone sends a QR code to you via WhatsApp, Telegram, or email, leaving you wondering how to point your phone's camera at your own display.</p>
@@ -1559,12 +1622,11 @@
             renderNewsFeed();
         }
 
-        // Render TechCrunch-style Hero (Lead Story + Side Headlines)
+        // Render TechCrunch-style Hero (Lead Story + Side Headlines with real photos)
         function renderEditorialHero() {
             const heroEl = document.getElementById('editorialHero');
             if (!articlesData.length) return;
 
-            // Update top ticker with latest story
             const tickerEl = document.getElementById('tickerHeadline');
             if (tickerEl) {
                 tickerEl.textContent = articlesData[0].title;
@@ -1576,9 +1638,9 @@
 
             heroEl.innerHTML = `
                 <article class="lead-story" onclick="openArticle(${lead.id})">
-                    <div class="lead-visual" style="background: ${lead.gradient};">
+                    <div class="lead-visual">
                         <span class="visual-badge">Featured Lead • ${lead.category}</span>
-                        <span class="visual-icon">${lead.icon}</span>
+                        <img src="${lead.image}" alt="${lead.title}" loading="eager" onerror="this.style.display='none'">
                     </div>
                     <span class="cat-kicker">${lead.category}</span>
                     <h2 class="lead-title">${lead.title}</h2>
@@ -1591,9 +1653,14 @@
                         <div class="side-headlines-header">Top Headlines</div>
                         ${sideStories.map(story => `
                             <article class="side-headline-item" onclick="openArticle(${story.id})">
-                                <span class="cat-kicker">${story.category}</span>
-                                <h3>${story.title}</h3>
-                                <div class="story-byline">${story.author} • ${story.readTime}</div>
+                                <div>
+                                    <span class="cat-kicker">${story.category}</span>
+                                    <h3>${story.title}</h3>
+                                    <div class="story-byline">${story.author} • ${story.readTime}</div>
+                                </div>
+                                <div class="side-mini-thumb">
+                                    <img src="${story.image}" alt="${story.title}" loading="lazy" onerror="this.style.display='none'">
+                                </div>
                             </article>
                         `).join('')}
                     </div>
@@ -1601,7 +1668,7 @@
             `;
         }
 
-        // Render Chronological "The Latest" Stream
+        // Render Chronological "The Latest" Stream with real photos
         function renderNewsFeed() {
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const container = document.getElementById('latestFeedContainer');
@@ -1621,9 +1688,9 @@
 
             container.innerHTML = filtered.map(art => `
                 <article class="feed-row" onclick="openArticle(${art.id})">
-                    <div class="feed-thumb" style="background: ${art.gradient};">
-                        <span class="visual-badge" style="font-size:10px; padding:3px 8px;">${art.category}</span>
-                        <span class="feed-thumb-icon">${art.icon}</span>
+                    <div class="feed-thumb">
+                        <span class="visual-badge" style="font-size:10px; padding:3px 8px; top:10px; left:10px;">${art.category}</span>
+                        <img src="${art.image}" alt="${art.title}" loading="lazy" onerror="this.style.display='none'">
                     </div>
                     <div class="feed-content">
                         <span class="cat-kicker">${art.category}</span>
@@ -1654,7 +1721,7 @@
             if (readerPop) readerPop.innerHTML = html;
         }
 
-        // Open Full Article Reader View
+        // Open Full Article Reader View with high-res photo
         function openArticle(id) {
             const art = articlesData.find(a => a.id === id);
             if (!art) return;
@@ -1663,9 +1730,9 @@
                 <span class="cat-kicker" style="font-size:13px;">${art.category}</span>
                 <h1 class="reader-title">${art.title}</h1>
                 <div class="reader-meta">By <strong>${art.author}</strong> • Published ${art.date} • ${art.readTime}</div>
-                <div class="lead-visual" style="background: ${art.gradient}; height: 210px; margin-bottom: 24px;">
-                    <span class="visual-badge">${art.category}</span>
-                    <span class="visual-icon">${art.icon}</span>
+                <div class="reader-hero-photo">
+                    <img src="${art.image}" alt="${art.title}" onerror="this.style.display='none'">
+                    <span class="photo-credit">${art.photoCredit || 'Photo: Unsplash'}</span>
                 </div>
                 <div class="reader-content">
                     ${art.content}
