@@ -26,10 +26,9 @@
             --text-primary: #0F172A;
             --text-secondary: #475569;
             --text-muted: #64748B;
-            --brand-primary: #00A562;
-            --brand-dark: #00824D;
+            --brand-primary: #2563EB;
+            --brand-dark: #1D4ED8;
             --accent-blue: #0284C7;
-            --accent-indigo: #2563EB;
             --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
             --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
         }
@@ -49,7 +48,7 @@
         }
 
         a {
-            color: var(--brand-dark);
+            color: var(--brand-primary);
             text-decoration: none;
         }
 
@@ -137,7 +136,7 @@
             width: 40px;
             height: 40px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #00A562, #0284C7);
+            background: linear-gradient(135deg, #0284C7, #2563EB);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -145,7 +144,7 @@
             font-size: 17px;
             letter-spacing: -0.5px;
             color: #FFFFFF;
-            box-shadow: 0 4px 12px rgba(0, 165, 98, 0.25);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
         }
 
         .brand-text h1 {
@@ -158,7 +157,7 @@
 
         .brand-text span {
             font-size: 11px;
-            color: var(--brand-dark);
+            color: var(--accent-blue);
             display: block;
             font-weight: 700;
             text-transform: uppercase;
@@ -189,9 +188,9 @@
         }
 
         .nav-btn.active {
-            background-color: #ECFDF5;
-            color: var(--brand-dark);
-            border-color: #A7F3D0;
+            background-color: #EFF6FF;
+            color: var(--brand-primary);
+            border-color: #BFDBFE;
         }
 
         /* Main Container */
@@ -269,6 +268,12 @@
             cursor: pointer;
             padding-right: 12px;
             border-right: 1px solid var(--border-light);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .lead-story:hover {
+            text-decoration: none;
         }
 
         @media (max-width: 920px) {
@@ -307,7 +312,7 @@
             top: 14px;
             left: 14px;
             z-index: 2;
-            background: rgba(15, 23, 42, 0.82);
+            background: rgba(15, 23, 42, 0.85);
             backdrop-filter: blur(6px);
             color: #FFFFFF;
             font-size: 11px;
@@ -319,7 +324,7 @@
         }
 
         .cat-kicker {
-            color: var(--brand-dark);
+            color: var(--accent-blue);
             font-size: 12px;
             font-weight: 800;
             text-transform: uppercase;
@@ -329,9 +334,9 @@
         }
 
         .lead-title {
-            font-size: 27px;
+            font-size: 26px;
             font-weight: 900;
-            line-height: 1.22;
+            line-height: 1.24;
             letter-spacing: -0.4px;
             color: var(--text-primary);
             margin-bottom: 10px;
@@ -339,7 +344,7 @@
         }
 
         .lead-story:hover .lead-title {
-            color: var(--brand-dark);
+            color: var(--brand-primary);
         }
 
         .lead-excerpt {
@@ -384,7 +389,12 @@
             align-items: flex-start;
             justify-content: space-between;
             gap: 12px;
-            transition: transform 0.15s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .side-headline-item:hover {
+            text-decoration: none;
         }
 
         .side-headline-item:last-child {
@@ -393,11 +403,11 @@
         }
 
         .side-headline-item:hover h3 {
-            color: var(--brand-dark);
+            color: var(--brand-primary);
         }
 
         .side-headline-item h3 {
-            font-size: 15.5px;
+            font-size: 15px;
             font-weight: 800;
             line-height: 1.32;
             color: var(--text-primary);
@@ -476,7 +486,7 @@
 
         .search-box input:focus {
             border-color: var(--brand-primary);
-            box-shadow: 0 0 0 3px rgba(0, 165, 98, 0.14);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
         }
 
         @media (max-width: 620px) {
@@ -533,6 +543,8 @@
             gap: 20px;
             align-items: center;
             cursor: pointer;
+            text-decoration: none;
+            color: inherit;
             transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
         }
 
@@ -540,10 +552,11 @@
             transform: translateY(-2px);
             border-color: #CBD5E1;
             box-shadow: var(--shadow-md);
+            text-decoration: none;
         }
 
         .feed-row:hover .feed-title {
-            color: var(--brand-dark);
+            color: var(--brand-primary);
         }
 
         @media (max-width: 640px) {
@@ -594,6 +607,20 @@
             line-height: 1.55;
         }
 
+        .external-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #EFF6FF;
+            color: var(--brand-primary);
+            border: 1px solid #BFDBFE;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 8px;
+        }
+
         /* Sticky Right Sidebar */
         .sidebar {
             position: sticky;
@@ -637,6 +664,12 @@
             cursor: pointer;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border-light);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .popular-item:hover {
+            text-decoration: none;
         }
 
         .popular-item:last-child {
@@ -661,7 +694,7 @@
         }
 
         .popular-item:hover h4 {
-            color: var(--brand-dark);
+            color: var(--brand-primary);
         }
 
         /* Sidebar Apps Promo Widget */
@@ -867,7 +900,7 @@
 
         .btn-secondary:hover {
             border-color: var(--brand-primary);
-            color: var(--brand-dark);
+            color: var(--brand-primary);
             text-decoration: none;
         }
 
@@ -976,7 +1009,7 @@
             font-size: 18px;
             font-weight: 800;
             margin: 22px 0 8px;
-            color: var(--brand-dark);
+            color: var(--brand-primary);
         }
 
         .doc-card p, .doc-card li {
@@ -1016,9 +1049,9 @@
         .form-status {
             padding: 12px 16px;
             border-radius: 10px;
-            background: #ECFDF5;
-            border: 1px solid #A7F3D0;
-            color: #065F46;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            color: #1E40AF;
             font-size: 14px;
             font-weight: 600;
             display: none;
@@ -1056,7 +1089,7 @@
         }
 
         .footer-links a:hover {
-            color: var(--brand-dark);
+            color: var(--brand-primary);
         }
     </style>
 </head>
@@ -1067,7 +1100,7 @@
         <div class="ticker-inner">
             <div>
                 <span class="ticker-badge">Trending</span>
-                <span class="ticker-story" id="tickerHeadline" onclick="openArticle(articlesData[0].id)">Loading latest global tech headline...</span>
+                <a href="whatsapp-ai-agents-restriction.html" class="ticker-story" id="tickerHeadline">Meta Restricts Third-Party AI Agents on WhatsApp as Instinct Rolls Out Standalone App and RCS Support</a>
             </div>
             <div class="ticker-date">Global Edition • TechnovaPlus Newsroom</div>
         </div>
@@ -1106,9 +1139,7 @@
             </div>
 
             <!-- Editorial Hero: Lead Story (Left) + Top Side Headlines (Right) -->
-            <div class="editorial-hero" id="editorialHero">
-                <!-- Populated dynamically from articlesData[0..4] -->
-            </div>
+            <div class="editorial-hero" id="editorialHero"></div>
 
             <!-- Filter Pills & Search Bar -->
             <div class="newsroom-controls">
@@ -1120,7 +1151,7 @@
                     <button class="cat-pill" onclick="filterCategory('How-To Guides', this)">How-To Guides</button>
                 </div>
                 <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Search headlines, AI, Android..." onkeyup="renderNewsFeed()">
+                    <input type="text" id="searchInput" placeholder="Search headlines, WhatsApp AI, Android..." onkeyup="renderNewsFeed()">
                 </div>
             </div>
 
@@ -1162,13 +1193,13 @@
                                 </div>
                                 <div>
                                     <div style="font-size:13px; font-weight:800; color:#0F172A;">QR &amp; Barcode Scanner</div>
-                                    <div style="font-size:11px; color:#059669; font-weight:700;">Available Now • Free</div>
+                                    <div style="font-size:11px; color:#15803D; font-weight:700;">Available Now • Free</div>
                                 </div>
                             </div>
 
                             <div class="mini-app-card" onclick="switchPage('apps')">
                                 <div class="mini-app-icon">
-                                    <img src="logo.png" alt="DocScan HD" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230D9488%22/><text x=%2250%22 y=%2258%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>PDF</text></svg>';">
+                                    <img src="logo.png" alt="DocScan HD" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230284C7%22/><text x=%2250%22 y=%2258%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>PDF</text></svg>';">
                                 </div>
                                 <div>
                                     <div style="font-size:13px; font-weight:800; color:#0F172A;">DocScan HD: PDF &amp; ID Maker</div>
@@ -1192,7 +1223,7 @@
             </div>
         </section>
 
-        <!-- 2. FULL ARTICLE READER VIEW -->
+        <!-- 2. FULL ARTICLE READER VIEW (Fallback for inline articles) -->
         <section id="page-reader" class="page-section">
             <div class="reader-layout">
                 <article class="reader-container">
@@ -1289,7 +1320,7 @@
                         <div>
                             <div class="app-header">
                                 <div class="app-badge-icon" style="border: 1.5px solid #CBD5E1;">
-                                    <img src="logo.png" alt="DocScan HD App Icon" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%230D9488%22/><stop offset=%22100%25%22 stop-color=%22%23059669%22/></linearGradient></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23g)%22/><path d=%22M28 18H58L74 34V82H28V18Z%22 fill=%22none%22 stroke=%22white%22 stroke-width=%225%22/><text x=%2251%22 y=%2265%22 font-size=%2218%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>HD</text></svg>';">
+                                    <img src="logo.png" alt="DocScan HD App Icon" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%230284C7%22/><stop offset=%22100%25%22 stop-color=%22%232563EB%22/></linearGradient></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23g)%22/><path d=%22M28 18H58L74 34V82H28V18Z%22 fill=%22none%22 stroke=%22white%22 stroke-width=%225%22/><text x=%2251%22 y=%2265%22 font-size=%2218%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>HD</text></svg>';">
                                 </div>
                                 <div>
                                     <span style="display:inline-block; background:#FEF3C7; color:#B45309; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:4px;">COMING SOON</span>
@@ -1313,16 +1344,16 @@
                     </div>
 
                     <!-- Game 1: Cycle Safari -->
-                    <div class="app-box" style="border-color: #A7F3D0;">
+                    <div class="app-box" style="border-color: #BFDBFE;">
                         <div>
                             <div class="app-header">
-                                <div class="app-badge-icon" style="border: 1.5px solid #A7F3D0;">
+                                <div class="app-badge-icon" style="border: 1.5px solid #BFDBFE;">
                                     <img src="cycle-icon.png" alt="Cycle Safari Game Icon" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%2338BDF8%22/><stop offset=%22100%25%22 stop-color=%22%2322C55E%22/></linearGradient></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23s)%22/><text x=%2250%22 y=%2264%22 font-size=%2246%22 text-anchor=%22middle%22>🚴</text></svg>';">
                                 </div>
                                 <div>
                                     <span style="display:inline-block; background:#FFEDD5; color:#C2410C; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:4px;">🎮 UPCOMING GAME</span>
                                     <h3 style="margin:0; color:#0F172A; font-size:17px;">Cycle Safari: Hill &amp; Village Ride</h3>
-                                    <span style="font-size:11px; color:#059669; font-weight:600;">com.nrc.cyclesafari • Arcade &amp; Adventure</span>
+                                    <span style="font-size:11px; color:#0284C7; font-weight:600;">com.nrc.cyclesafari • Arcade &amp; Adventure</span>
                                 </div>
                             </div>
                             <p style="font-size:13.5px; margin-top:12px;">Experience an exciting cycling adventure across lush green hills, wooden village bridges, and scenic countryside trails! Balance your mountain bike over steep slopes, collect coins, and unlock cool cycles in this offline physics ride game.</p>
@@ -1335,7 +1366,7 @@
                             </ul>
                         </div>
                         <div class="app-links">
-                            <div style="width:100%; background:#ECFDF5; border:1px dashed #10B981; padding:10px; border-radius:10px; text-align:center; font-size:12px; color:#065F46; font-weight:700;">🚴‍♂️ In Development — Coming Soon to App Stores</div>
+                            <div style="width:100%; background:#EFF6FF; border:1px dashed #2563EB; padding:10px; border-radius:10px; text-align:center; font-size:12px; color:#1E40AF; font-weight:700;">🚴‍♂️ In Development — Coming Soon to App Stores</div>
                         </div>
                     </div>
                 </div>
@@ -1447,23 +1478,32 @@
 
     <script>
         /* ============================================================================
-           HOW TO ADD A NEW ARTICLE IN 10 SECONDS:
-           1. Copy one { ... }, block below.
-           2. Paste it at the VERY TOP of the `articlesData` array (right after `[`).
-           3. Give it a unique `id` (e.g., 7, 8, 9...), update `category`, `title`,
-              `date`, `readTime`, `image` (royalty-free Unsplash URL or local .jpg),
-              `excerpt`, and `content`.
-           4. Save! It will automatically become the Main Lead Story & top of Latest News!
+           NEWSROOM ARTICLES LIST:
+           - Articles with `url` open their standalone HTML page directly!
+           - Articles without `url` open smoothly in the built-in Article Reader.
            ============================================================================ */
         const articlesData = [
             {
                 id: 1,
                 category: "AI & Startups",
+                title: "Meta Restricts Third-Party AI Agents on WhatsApp as Instinct Rolls Out Standalone App and RCS Support",
+                author: "TechnovaPlus Editorial",
+                date: "December 14, 2026",
+                readTime: "4 min read",
+                url: "whatsapp-ai-agents-restriction.html",
+                image: "https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=1000&q=80",
+                fallbackImage: "https://images.unsplash.com/photo-1633675254053-d96c7668c3b8?auto=format&fit=crop&w=1000&q=80",
+                photoCredit: "Photo: Unsplash (Royalty-Free)",
+                excerpt: "Effective December 14, Meta's updated WhatsApp Business API rules restrict third-party general-purpose AI assistants across most global markets including India and the US, prompting Instinct to launch a standalone app."
+            },
+            {
+                id: 2,
+                category: "AI & Startups",
                 title: "On-Device AI vs. Cloud AI: Why Local Neural Processing Is Redefining Mobile Privacy",
                 author: "TechnovaPlus Editorial",
                 date: "December 14, 2026",
                 readTime: "5 min read",
-                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+                image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
                 photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Next-generation smartphone chips now run OCR, document edge detection, and smart assistants completely offline—keeping sensitive files off external cloud servers.",
                 content: `
@@ -1480,13 +1520,13 @@
                 `
             },
             {
-                id: 2,
+                id: 3,
                 category: "Cybersecurity",
                 title: "What Is Quishing? How to Spot Fake QR Code Stickers Before You Scan in 2026",
                 author: "TechnovaPlus Security Desk",
                 date: "December 14, 2026",
                 readTime: "4 min read",
-                image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+                image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80",
                 photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Security researchers warn that attackers are placing malicious QR stickers over public EV chargers, parking meters, and café menus. Here is how to verify every link safely.",
                 content: `
@@ -1505,37 +1545,33 @@
                 `
             },
             {
-                id: 3,
-                category: "How-To Guides",
-                title: "How to Combine Front and Back of an ID Card onto a Single A4 PDF Page on Android",
-                author: "TechnovaPlus Guides",
+                id: 4,
+                category: "Mobile & OS",
+                title: "Android December 2026 Update: AI Scam Detection Expands to India and Locks Developer Options on Calls",
+                author: "TechnovaPlus Mobile Lab",
                 date: "December 13, 2026",
-                readTime: "3 min read",
-                image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1200&q=80",
+                readTime: "4 min read",
+                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80",
                 photoCredit: "Photo: Unsplash (Royalty-Free)",
-                excerpt: "Stop wasting paper or struggling with desktop image editors. Here is the fastest mobile workflow to align both sides of any ID card onto one clean, print-ready A4 sheet.",
+                excerpt: "Google's December Android security release brings on-device scam and fake call detection to India while blocking risky settings changes during active phone calls.",
                 content: `
-                    <p>Whether you are submitting documents for a bank account, university admission, visa application, or onboarding verification, institutions routinely require both the front and back of your ID card arranged neatly on a single page.</p>
-                    <h3>Why Standard Camera Photos Fall Short</h3>
-                    <p>Snapping two separate photos with a default camera app introduces harsh shadows, skewed perspective angles, and oversized image files that frequently fail online portal upload limits.</p>
-                    <h3>Step-by-Step Mobile Workflow</h3>
+                    <p>Google's December 2026 Android update focuses heavily on real-time anti-fraud defenses alongside security patches across Framework, System, and chipset components.</p>
+                    <h3>Key Anti-Scam Protections Rolling Out</h3>
                     <ul>
-                        <li><strong>Step 1:</strong> Place your identification card on a flat, well-lit surface with a clean contrasting background.</li>
-                        <li><strong>Step 2:</strong> Open a dedicated 2-in-1 ID Card scanner mode on your phone and capture the front side first so perspective auto-crop aligns the edges.</li>
-                        <li><strong>Step 3:</strong> Flip the card over and capture the back side in the second slot.</li>
-                        <li><strong>Step 4:</strong> Export the combined layout directly as a standard A4 PDF—perfectly centered and proportioned for instant printing or digital upload.</li>
+                        <li><strong>Scam &amp; Fake Call Detection in India:</strong> On-device AI scam alerts and voicemail spam detection (supporting English and Hindi) are expanding to warn users during suspicious calls.</li>
+                        <li><strong>Developer Options Lock During Calls:</strong> To stop social-engineering scammers from tricking victims into enabling USB debugging or sideloading apps mid-call, Android now blocks Developer Options while a call is active.</li>
+                        <li><strong>Quick Settings Authentication:</strong> Devices can require biometric or PIN verification before toggling sensitive Quick Settings tiles from the lock screen.</li>
                     </ul>
-                    <p>This streamlined process saves paper, keeps text sharp, and gives your documents a clean, professional finish.</p>
                 `
             },
             {
-                id: 4,
+                id: 5,
                 category: "Mobile & OS",
-                title: "7 Hidden Android Settings That Dramatically Extend Battery Life Without Slowing Your Phone",
+                title: "7 Hidden Battery Settings That Dramatically Extend Android Standby Life Without Slowing Your Phone",
                 author: "TechnovaPlus Mobile Lab",
                 date: "December 12, 2026",
                 readTime: "4 min read",
-                image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80",
+                image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80",
                 photoCredit: "Photo: Unsplash (Royalty-Free)",
                 excerpt: "Constant background Wi-Fi scanning, location pings, and unoptimized apps quietly drain up to 30% of daily battery. Adjust these seven built-in controls in two minutes.",
                 content: `
@@ -1553,48 +1589,24 @@
                 `
             },
             {
-                id: 5,
+                id: 6,
                 category: "How-To Guides",
-                title: "How to Compress a PDF Below 100KB on Your Phone Without Blurring Small Text",
+                title: "How to Scan Documents Offline and Combine Both Sides of an ID Card onto One A4 PDF Page",
                 author: "TechnovaPlus Guides",
                 date: "December 11, 2026",
-                readTime: "4 min read",
-                image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
-                photoCredit: "Photo: Unsplash (Royalty-Free)",
-                excerpt: "Online job applications, scholarship portals, and government forms often enforce strict 100KB or 200KB file size caps. Learn how document-aware compression keeps letters crisp.",
-                content: `
-                    <p>Few error messages are more frustrating during an online application than: <em>"Uploaded file exceeds maximum allowed size of 100KB."</em> Uncompressed smartphone scans routinely weigh 3MB to 5MB per page due to high-resolution camera sensors.</p>
-                    <h3>Why Naive Image Resizing Ruins Readability</h3>
-                    <p>Simply downscaling pixel dimensions indiscriminately makes small print blurry and unreadable. Smart document compression optimizes color bit-depth, strips redundant metadata, and enhances black-and-white text contrast so characters stay razor-sharp while file weight drops by over 90%.</p>
-                    <h3>Best Practices for Compact, Crisp PDFs</h3>
-                    <ul>
-                        <li><strong>Crop Tightly to Document Edges:</strong> Trim away surrounding desk background before generating the PDF.</li>
-                        <li><strong>Apply a Document / Grayscale Filter:</strong> Removing unnecessary background color noise dramatically reduces file size while improving legibility.</li>
-                        <li><strong>Compress Locally Offline:</strong> Use an offline PDF compressor to fine-tune quality levels until your document meets the exact KB limit required.</li>
-                    </ul>
-                `
-            },
-            {
-                id: 6,
-                category: "Mobile & OS",
-                title: "How to Scan a QR Code from a Screenshot on Your Phone Without Needing a Second Device",
-                author: "TechnovaPlus Mobile Lab",
-                date: "December 10, 2026",
                 readTime: "3 min read",
-                image: "https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=1200&q=80",
+                image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1000&q=80",
                 photoCredit: "Photo: Unsplash (Royalty-Free)",
-                excerpt: "Received an event ticket, payment QR, or Wi-Fi pass inside a chat message? Here is how built-in gallery QR decoding extracts links offline in seconds.",
+                excerpt: "Stop wasting paper or struggling with desktop image editors. Here is the fastest offline mobile workflow to scan receipts and align both sides of any ID card onto one clean A4 sheet.",
                 content: `
-                    <p>It happens every day: someone sends a QR code to you via WhatsApp, Telegram, or email, leaving you wondering how to point your phone's camera at your own display.</p>
-                    <h3>Decoding Directly from Your Photo Gallery</h3>
-                    <p>You never need a second phone or laptop to scan a QR code saved on your device. Modern vision libraries read QR codes, product barcodes, and boarding passes directly from stored PNG or JPG screenshots.</p>
-                    <h3>Quick 3-Step Method</h3>
+                    <p>Whether you are submitting documents for a bank account, university admission, visa application, or onboarding verification, institutions routinely require clean PDFs or both sides of your ID card arranged neatly on a single A4 page.</p>
+                    <h3>Step-by-Step Offline Mobile Workflow</h3>
                     <ul>
-                        <li><strong>Step 1:</strong> Save the shared image or capture a quick screenshot of the QR code on your screen.</li>
-                        <li><strong>Step 2:</strong> Open your QR scanner app and select <strong>"Scan from Gallery"</strong>.</li>
-                        <li><strong>Step 3:</strong> Pick the screenshot—the decoder immediately extracts the URL, Wi-Fi credentials, or text so you can inspect and open it safely.</li>
+                        <li><strong>Step 1:</strong> Place your document or identification card on a flat, well-lit surface with a clean contrasting background.</li>
+                        <li><strong>Step 2:</strong> Open an offline document scanner mode on your phone and capture the front side first so automatic perspective crop straightens the edges.</li>
+                        <li><strong>Step 3:</strong> Flip the ID card over and capture the back side in the second slot.</li>
+                        <li><strong>Step 4:</strong> Export the combined layout directly as a standard A4 PDF—perfectly centered and proportioned for instant printing or portal upload without sending files to external servers.</li>
                     </ul>
-                    <p>This offline workflow works anywhere and takes under three seconds.</p>
                 `
             }
         ];
@@ -1622,53 +1634,67 @@
             renderNewsFeed();
         }
 
-        // Render TechCrunch-style Hero (Lead Story + Side Headlines with real photos)
+        // Render TechCrunch-style Hero (Lead Story + Side Headlines)
         function renderEditorialHero() {
             const heroEl = document.getElementById('editorialHero');
             if (!articlesData.length) return;
 
+            const lead = articlesData[0];
             const tickerEl = document.getElementById('tickerHeadline');
             if (tickerEl) {
-                tickerEl.textContent = articlesData[0].title;
-                tickerEl.onclick = () => openArticle(articlesData[0].id);
+                tickerEl.textContent = lead.title;
+                if (lead.url) {
+                    tickerEl.setAttribute('href', lead.url);
+                } else {
+                    tickerEl.removeAttribute('href');
+                    tickerEl.onclick = () => openArticle(lead.id);
+                }
             }
 
-            const lead = articlesData[0];
             const sideStories = articlesData.slice(1, 5);
+            const leadTag = lead.url ? `a href="${lead.url}"` : `article onclick="openArticle(${lead.id})"`;
+            const leadClose = lead.url ? `a` : `article`;
+            const leadFallbackAttr = lead.fallbackImage
+                ? `this.onerror=function(){this.style.display='none'};this.src='${lead.fallbackImage}';`
+                : `this.style.display='none'`;
 
             heroEl.innerHTML = `
-                <article class="lead-story" onclick="openArticle(${lead.id})">
+                <${leadTag} class="lead-story">
                     <div class="lead-visual">
                         <span class="visual-badge">Featured Lead • ${lead.category}</span>
-                        <img src="${lead.image}" alt="${lead.title}" loading="eager" onerror="this.style.display='none'">
+                        <img src="${lead.image}" alt="${lead.title}" loading="eager" onerror="${leadFallbackAttr}">
                     </div>
                     <span class="cat-kicker">${lead.category}</span>
                     <h2 class="lead-title">${lead.title}</h2>
                     <p class="lead-excerpt">${lead.excerpt}</p>
                     <div class="story-byline">By <strong>${lead.author}</strong> • ${lead.date} • ${lead.readTime}</div>
-                </article>
+                </${leadClose}>
 
                 <div class="side-headlines">
                     <div>
                         <div class="side-headlines-header">Top Headlines</div>
-                        ${sideStories.map(story => `
-                            <article class="side-headline-item" onclick="openArticle(${story.id})">
-                                <div>
-                                    <span class="cat-kicker">${story.category}</span>
-                                    <h3>${story.title}</h3>
-                                    <div class="story-byline">${story.author} • ${story.readTime}</div>
-                                </div>
-                                <div class="side-mini-thumb">
-                                    <img src="${story.image}" alt="${story.title}" loading="lazy" onerror="this.style.display='none'">
-                                </div>
-                            </article>
-                        `).join('')}
+                        ${sideStories.map(story => {
+                            const openTag = story.url ? `a href="${story.url}"` : `article onclick="openArticle(${story.id})"`;
+                            const closeTag = story.url ? `a` : `article`;
+                            return `
+                                <${openTag} class="side-headline-item">
+                                    <div>
+                                        <span class="cat-kicker">${story.category}</span>
+                                        <h3>${story.title}</h3>
+                                        <div class="story-byline">${story.author} • ${story.readTime}</div>
+                                    </div>
+                                    <div class="side-mini-thumb">
+                                        <img src="${story.image}" alt="${story.title}" loading="lazy" onerror="this.style.display='none'">
+                                    </div>
+                                </${closeTag}>
+                            `;
+                        }).join('')}
                     </div>
                 </div>
             `;
         }
 
-        // Render Chronological "The Latest" Stream with real photos
+        // Render Chronological "The Latest" Stream
         function renderNewsFeed() {
             const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const container = document.getElementById('latestFeedContainer');
@@ -1686,34 +1712,48 @@
                 return;
             }
 
-            container.innerHTML = filtered.map(art => `
-                <article class="feed-row" onclick="openArticle(${art.id})">
-                    <div class="feed-thumb">
-                        <span class="visual-badge" style="font-size:10px; padding:3px 8px; top:10px; left:10px;">${art.category}</span>
-                        <img src="${art.image}" alt="${art.title}" loading="lazy" onerror="this.style.display='none'">
-                    </div>
-                    <div class="feed-content">
-                        <span class="cat-kicker">${art.category}</span>
-                        <h3 class="feed-title">${art.title}</h3>
-                        <p class="feed-excerpt">${art.excerpt}</p>
-                        <div class="story-byline">By <strong>${art.author}</strong> • ${art.date} • ${art.readTime}</div>
-                    </div>
-                </article>
-            `).join('');
+            container.innerHTML = filtered.map(art => {
+                const openTag = art.url ? `a href="${art.url}"` : `article onclick="openArticle(${art.id})"`;
+                const closeTag = art.url ? `a` : `article`;
+                const badgeLink = art.url ? `<span class="external-pill">Full Story ↗</span>` : ``;
+                const thumbFallbackAttr = art.fallbackImage
+                    ? `this.onerror=function(){this.style.display='none'};this.src='${art.fallbackImage}';`
+                    : `this.style.display='none'`;
+                return `
+                    <${openTag} class="feed-row">
+                        <div class="feed-thumb">
+                            <span class="visual-badge" style="font-size:10px; padding:3px 8px; top:10px; left:10px;">${art.category}</span>
+                            <img src="${art.image}" alt="${art.title}" loading="lazy" onerror="${thumbFallbackAttr}">
+                        </div>
+                        <div class="feed-content">
+                            <span class="cat-kicker">${art.category}${badgeLink}</span>
+                            <h3 class="feed-title">${art.title}</h3>
+                            <p class="feed-excerpt">${art.excerpt}</p>
+                            <div class="story-byline">By <strong>${art.author}</strong> • ${art.date} • ${art.readTime}</div>
+                        </div>
+                    </${closeTag}>
+                `;
+            }).join('');
         }
 
         // Render Numbered "Most Popular" Sidebar Lists
         function renderPopularLists() {
             const topFive = articlesData.slice(0, 5);
-            const html = topFive.map((art, index) => `
-                <li class="popular-item" onclick="openArticle(${art.id})">
-                    <span class="popular-num">${index + 1}</span>
-                    <div>
-                        <h4>${art.title}</h4>
-                        <div class="story-byline" style="margin-top:4px;">${art.category} • ${art.readTime}</div>
-                    </div>
-                </li>
-            `).join('');
+            const html = topFive.map((art, index) => {
+                const openTag = art.url ? `a href="${art.url}"` : `div onclick="openArticle(${art.id})"`;
+                const closeTag = art.url ? `a` : `div`;
+                return `
+                    <li>
+                        <${openTag} class="popular-item">
+                            <span class="popular-num">${index + 1}</span>
+                            <div>
+                                <h4>${art.title}</h4>
+                                <div class="story-byline" style="margin-top:4px;">${art.category} • ${art.readTime}</div>
+                            </div>
+                        </${closeTag}>
+                    </li>
+                `;
+            }).join('');
 
             const mainPop = document.getElementById('popularListContainer');
             const readerPop = document.getElementById('readerPopularContainer');
@@ -1721,10 +1761,15 @@
             if (readerPop) readerPop.innerHTML = html;
         }
 
-        // Open Full Article Reader View with high-res photo
+        // Open Full Article Reader View (for inline articles)
         function openArticle(id) {
             const art = articlesData.find(a => a.id === id);
             if (!art) return;
+
+            if (art.url) {
+                window.location.href = art.url;
+                return;
+            }
 
             document.getElementById('readerBody').innerHTML = `
                 <span class="cat-kicker" style="font-size:13px;">${art.category}</span>
