@@ -3,26 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TechnovaPlus — Global Tech News, AI Updates, Android & iOS Guides, Cybersecurity Tips, and Smart Mobile Productivity Apps by NRC Periya Developers.">
-    <meta name="keywords" content="TechnovaPlus, Global Tech News, AI Tools, Android Tips, Cybersecurity, PDF Scanner, QR Code Safety, Mobile Productivity">
+    <meta name="description" content="TechnovaPlus — Global Tech News, AI Updates, Startups, Mobile OS Guides, Cybersecurity, and Smart Android Apps by NRC Periya Developers.">
+    <meta name="keywords" content="TechnovaPlus, Global Tech News, AI Updates, Startups, Android Guides, Cybersecurity, DocScan HD, Cycle Safari, QR Scanner">
     <meta name="author" content="NRC Periya Developers">
-    <title>TechnovaPlus — Global Tech & Mobile News</title>
+    <title>TechnovaPlus — Global Tech, AI &amp; Mobile Newsroom</title>
 
-    <!-- Google AdSense Verification Code: Paste your AdSense script below once generated -->
+    <!-- Google AdSense Verification Code: Paste your AdSense script below once approved -->
     <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <style>
+        /* Editorial Clean Light / Slate White Design Tokens */
         :root {
-            --bg-primary: #F8FAFC;
-            --bg-secondary: #FFFFFF;
-            --bg-card: #FFFFFF;
-            --border-color: #E2E8F0;
+            --bg-page: #F8FAFC;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --border-light: #E2E8F0;
+            --border-strong: #CBD5E1;
             --text-primary: #0F172A;
             --text-secondary: #475569;
+            --text-muted: #64748B;
+            --brand-primary: #00A562; /* Editorial Tech Green accent */
+            --brand-dark: #00824D;
             --accent-blue: #0284C7;
             --accent-indigo: #2563EB;
-            --accent-green: #059669;
-            --accent-amber: #D97706;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
         }
 
         * {
@@ -32,30 +41,82 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-            background-color: var(--bg-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-page);
             color: var(--text-primary);
-            line-height: 1.65;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
         a {
-            color: var(--accent-indigo);
+            color: var(--brand-dark);
             text-decoration: none;
         }
 
-        /* Header & Navigation */
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Top Utility Ticker Bar */
+        .top-ticker {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-size: 12.5px;
+            padding: 7px 20px;
+            border-bottom: 1px solid #1E293B;
+        }
+
+        .ticker-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .ticker-badge {
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 10.5px;
+            letter-spacing: 0.6px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-right: 8px;
+        }
+
+        .ticker-story {
+            color: #E2E8F0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .ticker-story:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .ticker-date {
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        /* Main Sticky Header & Navigation */
         header {
-            background-color: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+            box-shadow: var(--shadow-sm);
         }
 
         .nav-container {
-            max-width: 1180px;
+            max-width: 1220px;
             margin: 0 auto;
             padding: 14px 20px;
             display: flex;
@@ -68,72 +129,81 @@
         .brand {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             cursor: pointer;
         }
 
         .brand-logo {
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #0284C7, #2563EB);
+            background: linear-gradient(135deg, #00A562, #0284C7);
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 16px;
-            color: #FFF;
-            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+            font-size: 17px;
+            letter-spacing: -0.5px;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0, 165, 98, 0.25);
         }
 
         .brand-text h1 {
-            font-size: 19px;
-            font-weight: 800;
-            letter-spacing: -0.3px;
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
             color: var(--text-primary);
+            line-height: 1.1;
         }
 
         .brand-text span {
             font-size: 11px;
-            color: var(--accent-indigo);
+            color: var(--brand-dark);
             display: block;
-            font-weight: 600;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
         }
 
         nav {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
         }
 
         .nav-btn {
             background: transparent;
             border: 1px solid transparent;
             color: var(--text-secondary);
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.15s ease;
         }
 
-        .nav-btn:hover, .nav-btn.active {
-            background-color: #EFF6FF;
-            color: var(--accent-indigo);
-            border-color: #BFDBFE;
+        .nav-btn:hover {
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+        }
+
+        .nav-btn.active {
+            background-color: #ECFDF5;
+            color: var(--brand-dark);
+            border-color: #A7F3D0;
         }
 
         /* Main Container */
         main {
-            max-width: 1180px;
+            max-width: 1220px;
             margin: 0 auto;
-            padding: 28px 20px 60px;
+            padding: 24px 20px 64px;
         }
 
         .page-section {
             display: none;
-            animation: fadeIn 0.25s ease-in-out;
+            animation: fadeIn 0.22s ease-in-out;
         }
 
         .page-section.active {
@@ -141,60 +211,1484 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Hero Banner */
-        .hero {
-            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
-            border: 1px solid #BFDBFE;
-            border-radius: 22px;
-            padding: 36px 28px;
+        /* AdSense-Ready Leaderboard Slot */
+        .ad-leaderboard {
+            background: #FFFFFF;
+            border: 1px dashed #CBD5E1;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 24px;
+            text-align: center;
+            min-height: 76px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ad-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #94A3B8;
+            margin-bottom: 4px;
+        }
+
+        .ad-placeholder-text {
+            font-size: 12.5px;
+            color: #64748B;
+        }
+
+        /* TECHCRUNCH-STYLE EDITORIAL HERO: Lead Story + Side Headlines */
+        .editorial-hero {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 24px;
             margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 920px) {
+            .editorial-hero {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lead-story {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            padding-right: 12px;
+            border-right: 1px solid var(--border-light);
+        }
+
+        @media (max-width: 920px) {
+            .lead-story {
+                padding-right: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding-bottom: 20px;
+            }
+        }
+
+        .lead-visual {
+            height: 250px;
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .lead-story:hover .lead-visual {
+            transform: scale(1.01);
+        }
+
+        .visual-badge {
+            align-self: flex-start;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(4px);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 5px 11px;
+            border-radius: 6px;
+        }
+
+        .visual-icon {
+            font-size: 56px;
+            align-self: flex-end;
+            filter: drop-shadow(0 6px 14px rgba(0,0,0,0.25));
+        }
+
+        .cat-kicker {
+            color: var(--brand-dark);
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+            display: inline-block;
+        }
+
+        .lead-title {
+            font-size: 27px;
+            font-weight: 900;
+            line-height: 1.22;
+            letter-spacing: -0.4px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            transition: color 0.15s ease;
+        }
+
+        .lead-story:hover .lead-title {
+            color: var(--brand-dark);
+        }
+
+        .lead-excerpt {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .story-byline {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .story-byline strong {
+            color: var(--text-primary);
+        }
+
+        /* Right Column of Hero: Top Side Headlines */
+        .side-headlines {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .side-headlines-header {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--text-primary);
+            margin-bottom: 14px;
+        }
+
+        .side-headline-item {
+            padding: 13px 0;
+            border-bottom: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .side-headline-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .side-headline-item:hover h3 {
+            color: var(--brand-dark);
+        }
+
+        .side-headline-item h3 {
+            font-size: 16.5px;
+            font-weight: 800;
+            line-height: 1.32;
+            color: var(--text-primary);
+            margin: 4px 0 6px;
+            transition: color 0.15s ease;
+        }
+
+        /* Filter & Search Controls */
+        .newsroom-controls {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 24px;
+            gap: 14px;
+            margin-bottom: 22px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-light);
         }
 
-        .hero-content {
-            max-width: 680px;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            background: #FFFFFF;
-            color: var(--accent-indigo);
-            border: 1px solid #93C5FD;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-
-        .hero h2 {
-            font-size: 30px;
-            font-weight: 800;
-            line-height: 1.25;
-            margin-bottom: 12px;
-            color: #0F172A;
-        }
-
-        .hero p {
-            color: #334155;
-            font-size: 15px;
-            margin-bottom: 20px;
-        }
-
-        .hero-actions {
+        .categories {
             display: flex;
             flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .cat-pill {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cat-pill:hover {
+            border-color: var(--brand-primary);
+            color: var(--text-primary);
+        }
+
+        .cat-pill.active {
+            background: var(--text-primary);
+            color: #FFFFFF;
+            border-color: var(--text-primary);
+        }
+
+        .search-box input {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            width: 270px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px rgba(0, 165, 98, 0.14);
+        }
+
+        @media (max-width: 620px) {
+            .search-box, .search-box input {
+                width: 100%;
+            }
+        }
+
+        /* TWO-COLUMN NEWSROOM FEED + STICKY SIDEBAR */
+        .newsroom-layout {
+            display: grid;
+            grid-template-columns: 1.65fr 0.85fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .newsroom-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .feed-section-title {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feed-section-title::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: var(--border-light);
+        }
+
+        /* TechCrunch Chronological Feed Row */
+        .feed-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .feed-row {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 18px;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 20px;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        .feed-row:hover {
+            transform: translateY(-2px);
+            border-color: #CBD5E1;
+            box-shadow: var(--shadow-md);
+        }
+
+        .feed-row:hover .feed-title {
+            color: var(--brand-dark);
+        }
+
+        @media (max-width: 640px) {
+            .feed-row {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+
+        .feed-thumb {
+            height: 136px;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .feed-thumb-icon {
+            font-size: 34px;
+            align-self: flex-end;
+        }
+
+        .feed-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feed-title {
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            transition: color 0.15s ease;
+        }
+
+        .feed-excerpt {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.55;
+        }
+
+        /* Sticky Right Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 84px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .sidebar-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-primary);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--brand-primary);
+            margin-bottom: 14px;
+        }
+
+        /* Most Popular Numbered List */
+        .popular-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .popular-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .popular-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .popular-num {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--brand-primary);
+            line-height: 1.1;
+            min-width: 24px;
+        }
+
+        .popular-item h4 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--text-primary);
+            transition: color 0.15s ease;
+        }
+
+        .popular-item:hover h4 {
+            color: var(--brand-dark);
+        }
+
+        /* Sidebar Apps Promo Widget */
+        .mini-app-list {
+            display: flex;
+            flex-direction: column;
             gap: 12px;
         }
 
+        .mini-app-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            border-radius: 12px;
+            background: var(--bg-page);
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: border-color 0.15s ease;
+        }
+
+        .mini-app-card:hover {
+            border-color: var(--brand-primary);
+        }
+
+        .mini-app-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #FFFFFF;
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mini-app-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Full Article Reader View */
+        .reader-layout {
+            display: grid;
+            grid-template-columns: 1.65fr 0.85fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        @media (max-width: 960px) {
+            .reader-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reader-container {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 620px) {
+            .reader-container {
+                padding: 20px;
+            }
+        }
+
+        .back-btn {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-btn:hover {
+            background: #E2E8F0;
+        }
+
+        .reader-title {
+            font-size: 30px;
+            font-weight: 900;
+            line-height: 1.25;
+            letter-spacing: -0.4px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .reader-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--border-light);
+            margin-bottom: 22px;
+        }
+
+        .reader-content h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin: 24px 0 10px;
+        }
+
+        .reader-content p {
+            color: #334155;
+            font-size: 16.5px;
+            margin-bottom: 16px;
+            line-height: 1.75;
+        }
+
+        .reader-content ul {
+            margin: 12px 0 20px 22px;
+            color: #334155;
+            font-size: 16px;
+        }
+
+        .reader-content li {
+            margin-bottom: 9px;
+        }
+
+        /* Buttons */
         .btn-primary {
-            background: linear-gradient(135deg, #0284C7, #2563EB);
-            color:
+            background: var(--brand-primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-dark);
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: #FFFFFF;
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-dark);
+            text-decoration: none;
+        }
+
+        /* Apps Showcase Section */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-top: 22px;
+        }
+
+        @media (max-width: 960px) {
+            .apps-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .app-box {
+            background: var(--bg-page);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .app-badge-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+            background: #FFFFFF;
+        }
+
+        .app-badge-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .app-features {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .app-features li {
+            background: #FFFFFF;
+            border: 1px solid var(--border-strong);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .app-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Content Pages (About, Privacy, Terms, Contact) */
+        .doc-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 32px;
+            max-width: 920px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 620px) {
+            .doc-card {
+                padding: 20px;
+            }
+        }
+
+        .doc-card h2 {
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 14px;
+            color: var(--text-primary);
+        }
+
+        .doc-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 22px 0 8px;
+            color: var(--brand-dark);
+        }
+
+        .doc-card p, .doc-card li {
+            color: #334155;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .doc-card ul {
+            margin-left: 20px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            background: var(--bg-page);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--brand-primary);
+            background: #FFFFFF;
+        }
+
+        .form-status {
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            color: #065F46;
+            font-size: 14px;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+            padding: 36px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 13.5px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Newsroom Ticker -->
+    <div class="top-ticker">
+        <div class="ticker-inner">
+            <div>
+                <span class="ticker-badge">Trending</span>
+                <span class="ticker-story" id="tickerHeadline" onclick="openArticle(articlesData[0].id)">Loading latest global tech headline...</span>
+            </div>
+            <div class="ticker-date">Global Edition • TechnovaPlus Newsroom</div>
+        </div>
+    </div>
+
+    <!-- Main Sticky Header -->
+    <header>
+        <div class="nav-container">
+            <div class="brand" onclick="switchPage('news')">
+                <div class="brand-logo">T+</div>
+                <div class="brand-text">
+                    <h1>TechnovaPlus</h1>
+                    <span>Global Tech &amp; Mobile News</span>
+                </div>
+            </div>
+
+            <nav aria-label="Primary Navigation">
+                <button class="nav-btn active" data-page="news" onclick="switchPage('news')">Latest News</button>
+                <button class="nav-btn" data-page="apps" onclick="switchPage('apps')">Our Apps &amp; Games</button>
+                <button class="nav-btn" data-page="about" onclick="switchPage('about')">About Us</button>
+                <button class="nav-btn" data-page="privacy" onclick="switchPage('privacy')">Privacy Policy</button>
+                <button class="nav-btn" data-page="terms" onclick="switchPage('terms')">Terms</button>
+                <button class="nav-btn" data-page="contact" onclick="switchPage('contact')">Contact</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. TECHCRUNCH-STYLE NEWSROOM HOME -->
+        <section id="page-news" class="page-section active">
+
+            <!-- AdSense Top Leaderboard Slot -->
+            <div class="ad-leaderboard" aria-label="Advertisement">
+                <span class="ad-label">Advertisement</span>
+                <span class="ad-placeholder-text">Google AdSense Responsive Leaderboard Banner (728×90 / Auto)</span>
+            </div>
+
+            <!-- Editorial Hero: Lead Story (Left) + Top Side Headlines (Right) -->
+            <div class="editorial-hero" id="editorialHero">
+                <!-- Populated dynamically from articlesData[0..3] -->
+            </div>
+
+            <!-- Filter Pills & Search Bar -->
+            <div class="newsroom-controls">
+                <div class="categories">
+                    <button class="cat-pill active" onclick="filterCategory('All', this)">All News</button>
+                    <button class="cat-pill" onclick="filterCategory('AI & Startups', this)">AI &amp; Startups</button>
+                    <button class="cat-pill" onclick="filterCategory('Cybersecurity', this)">Cybersecurity</button>
+                    <button class="cat-pill" onclick="filterCategory('Mobile & OS', this)">Mobile &amp; OS</button>
+                    <button class="cat-pill" onclick="filterCategory('How-To Guides', this)">How-To Guides</button>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search headlines, AI, Android..." onkeyup="renderNewsFeed()">
+                </div>
+            </div>
+
+            <!-- Two-Column Newsroom Feed + Sticky Sidebar -->
+            <div class="newsroom-layout">
+                <!-- Left Column: Chronological Latest News Stream -->
+                <div>
+                    <h2 class="feed-section-title">The Latest</h2>
+                    <div id="latestFeedContainer" class="feed-list"></div>
+                </div>
+
+                <!-- Right Column: Sticky Sidebar (Most Popular + Ad Slot + Our Apps Promo) -->
+                <aside class="sidebar">
+                    <!-- Most Popular Widget -->
+                    <div class="sidebar-box">
+                        <h3 class="sidebar-title">Most Popular</h3>
+                        <ol class="popular-list" id="popularListContainer"></ol>
+                    </div>
+
+                    <!-- AdSense Sidebar Box -->
+                    <div class="ad-leaderboard" style="min-height: 220px; margin-bottom: 0;" aria-label="Advertisement">
+                        <span class="ad-label">Advertisement</span>
+                        <span class="ad-placeholder-text">Google AdSense Display Unit (300×250 / Responsive)</span>
+                    </div>
+
+                    <!-- Our Apps & Games Sidebar Widget -->
+                    <div class="sidebar-box">
+                        <h3 class="sidebar-title">Apps by NRC Periya Developers</h3>
+                        <div class="mini-app-list">
+                            <div class="mini-app-card" onclick="switchPage('apps')">
+                                <div class="mini-app-icon" style="background:#061E63;">
+                                    <svg width="32" height="32" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="200" height="200" fill="#061E63"/>
+                                        <rect x="46" y="40" width="32" height="32" stroke="#FFFFFF" stroke-width="8"/>
+                                        <rect x="122" y="40" width="32" height="32" stroke="#FFFFFF" stroke-width="8"/>
+                                        <rect x="46" y="106" width="32" height="32" stroke="#FFFFFF" stroke-width="8"/>
+                                        <line x1="20" y1="90" x2="180" y2="90" stroke="#00F0FF" stroke-width="8"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div style="font-size:13px; font-weight:800; color:#0F172A;">QR &amp; Barcode Scanner</div>
+                                    <div style="font-size:11px; color:#059669; font-weight:700;">Available Now • Free</div>
+                                </div>
+                            </div>
+
+                            <div class="mini-app-card" onclick="switchPage('apps')">
+                                <div class="mini-app-icon">
+                                    <img src="logo.png" alt="DocScan HD" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230D9488%22/><text x=%2250%22 y=%2258%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>PDF</text></svg>';">
+                                </div>
+                                <div>
+                                    <div style="font-size:13px; font-weight:800; color:#0F172A;">DocScan HD: PDF &amp; ID Maker</div>
+                                    <div style="font-size:11px; color:#D97706; font-weight:700;">Coming Soon</div>
+                                </div>
+                            </div>
+
+                            <div class="mini-app-card" onclick="switchPage('apps')">
+                                <div class="mini-app-icon">
+                                    <img src="cycle-icon.png" alt="Cycle Safari" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%2316A34A%22/><text x=%2250%22 y=%2262%22 font-size=%2244%22 text-anchor=%22middle%22>🚴</text></svg>';">
+                                </div>
+                                <div>
+                                    <div style="font-size:13px; font-weight:800; color:#0F172A;">Cycle Safari: Hill Ride</div>
+                                    <div style="font-size:11px; color:#EA580C; font-weight:700;">Upcoming 3D Game</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" style="width:100%; margin-top:14px;" onclick="switchPage('apps')">View All Apps &amp; Games →</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 2. FULL ARTICLE READER VIEW -->
+        <section id="page-reader" class="page-section">
+            <div class="reader-layout">
+                <article class="reader-container">
+                    <button class="back-btn" onclick="switchPage('news')">← Back to Latest News</button>
+                    <div id="readerBody"></div>
+
+                    <!-- In-Article AdSense Slot -->
+                    <div class="ad-leaderboard" style="margin-top: 28px; margin-bottom: 0;" aria-label="Advertisement">
+                        <span class="ad-label">Advertisement</span>
+                        <span class="ad-placeholder-text">Google AdSense In-Article Responsive Unit</span>
+                    </div>
+                </article>
+
+                <aside class="sidebar">
+                    <div class="sidebar-box">
+                        <h3 class="sidebar-title">More Top Stories</h3>
+                        <ol class="popular-list" id="readerPopularContainer"></ol>
+                    </div>
+                    <div class="sidebar-box">
+                        <h3 class="sidebar-title">Featured Mobile Tools</h3>
+                        <p style="font-size:13px; color:#475569; margin-bottom:12px;">Explore offline-first Android utilities and games built by NRC Periya Developers.</p>
+                        <button class="btn-primary" style="width:100%;" onclick="switchPage('apps')">Explore Our Apps →</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 3. OUR MOBILE APPS & GAMES SECTION -->
+        <section id="page-apps" class="page-section">
+            <div class="doc-card" style="max-width: 1180px;">
+                <h2>Official Android Apps &amp; Games by NRC Periya Developers</h2>
+                <p>Explore our lightweight, privacy-focused utility applications and exciting offline mobile adventure games crafted by NRC Periya Developers.</p>
+
+                <div class="apps-grid">
+                    <!-- App 1: QR & Barcode Scanner Advanced -->
+                    <div class="app-box">
+                        <div>
+                            <div class="app-header">
+                                <div class="app-badge-icon" style="background: #061E63; border: 1.5px solid #00E5FF;">
+                                    <svg width="72" height="72" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="200" height="200" fill="#061E63"/>
+                                        <path d="M32 54V28H58" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+                                        <path d="M142 28H168V54" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+                                        <path d="M168 124V150H142" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+                                        <path d="M58 150H32V124" stroke="#FFFFFF" stroke-width="5" stroke-linecap="square"/>
+                                        <rect x="46" y="40" width="32" height="32" stroke="#FFFFFF" stroke-width="5"/>
+                                        <rect x="56" y="50" width="12" height="12" fill="#FFFFFF"/>
+                                        <rect x="122" y="40" width="32" height="32" stroke="#FFFFFF" stroke-width="5"/>
+                                        <rect x="132" y="50" width="12" height="12" fill="#FFFFFF"/>
+                                        <rect x="46" y="106" width="32" height="32" stroke="#FFFFFF" stroke-width="5"/>
+                                        <rect x="56" y="116" width="12" height="12" fill="#FFFFFF"/>
+                                        <rect x="88" y="42" width="8" height="8" fill="#FFFFFF"/>
+                                        <rect x="104" y="42" width="8" height="16" fill="#FFFFFF"/>
+                                        <rect x="88" y="62" width="16" height="8" fill="#FFFFFF"/>
+                                        <rect x="46" y="82" width="16" height="8" fill="#FFFFFF"/>
+                                        <rect x="72" y="82" width="24" height="8" fill="#FFFFFF"/>
+                                        <rect x="112" y="82" width="20" height="8" fill="#FFFFFF"/>
+                                        <rect x="142" y="82" width="12" height="14" fill="#FFFFFF"/>
+                                        <rect x="88" y="106" width="12" height="12" fill="#FFFFFF"/>
+                                        <rect x="112" y="106" width="16" height="8" fill="#FFFFFF"/>
+                                        <rect x="138" y="106" width="16" height="16" fill="#FFFFFF"/>
+                                        <rect x="88" y="128" width="24" height="10" fill="#FFFFFF"/>
+                                        <rect x="122" y="128" width="14" height="10" fill="#FFFFFF"/>
+                                        <rect x="26" y="76" width="148" height="28" rx="4" fill="#092B82" fill-opacity="0.92" stroke="#00E5FF" stroke-width="1"/>
+                                        <line x1="16" y1="90" x2="184" y2="90" stroke="#FF8A00" stroke-width="4" stroke-linecap="round"/>
+                                        <line x1="22" y1="90" x2="178" y2="90" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round"/>
+                                        <text x="100" y="96" text-anchor="middle" fill="#FFFFFF" stroke="#D97706" stroke-width="0.8" font-family="sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.8">ADVANCED</text>
+                                        <text x="100" y="180" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="800" font-size="16.5" letter-spacing="1">QR SCANNER</text>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span style="display:inline-block; background:#DCFCE7; color:#15803D; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:4px;">AVAILABLE NOW</span>
+                                    <h3 style="margin:0; color:#0F172A; font-size:17px;">QR &amp; Barcode Scanner Advanced</h3>
+                                    <span style="font-size:11px; color:#0284C7; font-weight:600;">com.nrc.qrcodescanner • Free</span>
+                                </div>
+                            </div>
+                            <p style="font-size:13.5px; margin-top:12px;">A super-fast, lightweight QR Code and Barcode scanner powered by Google ML Kit and CameraX. Instantly scan UPI payment codes, Wi-Fi passwords, and product barcodes from camera or gallery—or generate custom QR codes offline.</p>
+                            <ul class="app-features" style="margin-top:12px;">
+                                <li>✓ Live Camera Scan</li>
+                                <li>✓ Gallery Image Scan</li>
+                                <li>✓ Wi-Fi &amp; Link QR Maker</li>
+                                <li>✓ Flash &amp; Zoom Control</li>
+                                <li>✓ Offline Scan History</li>
+                            </ul>
+                        </div>
+                        <div class="app-links">
+                            <a href="https://www.phonepeappstore.com/apps/tools/qr-code-scanner-advanced/com.nrc.qrcodescanner/?page=details&id=com.nrc.qrcodescanner" target="_blank" rel="noopener" class="btn-primary" style="width:100%;">📲 Download on Indus Appstore</a>
+                            <a href="https://nrcperiya.netlify.app/privacy-qr.html" target="_blank" rel="noopener" class="btn-secondary" style="width:100%;">🛡️ Privacy Policy ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- App 2: DocScan HD -->
+                    <div class="app-box">
+                        <div>
+                            <div class="app-header">
+                                <div class="app-badge-icon" style="border: 1.5px solid #CBD5E1;">
+                                    <img src="logo.png" alt="DocScan HD App Icon" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%230D9488%22/><stop offset=%22100%25%22 stop-color=%22%23059669%22/></linearGradient></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23g)%22/><path d=%22M28 18H58L74 34V82H28V18Z%22 fill=%22none%22 stroke=%22white%22 stroke-width=%225%22/><text x=%2251%22 y=%2265%22 font-size=%2218%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>HD</text></svg>';">
+                                </div>
+                                <div>
+                                    <span style="display:inline-block; background:#FEF3C7; color:#B45309; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:4px;">COMING SOON</span>
+                                    <h3 style="margin:0; color:#0F172A; font-size:17px;">DocScan HD: All-in-One PDF &amp; ID Maker</h3>
+                                    <span style="font-size:11px; color:#0284C7; font-weight:600;">com.nrc.docscanhd • Free</span>
+                                </div>
+                            </div>
+                            <p style="font-size:13.5px; margin-top:12px;">Turn your Android smartphone into a professional pocket document scanner. Scan receipts, notes, and create print-ready 2-in-1 ID cards on a single A4 PDF page with offline OCR text extraction and e-signature tools.</p>
+                            <ul class="app-features" style="margin-top:12px;">
+                                <li>✓ HD Document Scanner</li>
+                                <li>✓ 2-in-1 ID Card Maker</li>
+                                <li>✓ Image to PDF</li>
+                                <li>✓ Offline OCR Text</li>
+                                <li>✓ E-Signature Pad</li>
+                            </ul>
+                        </div>
+                        <div class="app-links">
+                            <div style="width:100%; background:#FFFFFF; border:1px dashed #94A3B8; padding:10px; border-radius:10px; text-align:center; font-size:12px; color:#475569; font-weight:700;">🚀 Launching Soon on App Stores</div>
+                            <a href="https://nrcperiya.netlify.app/privacy-docscan.html" target="_blank" rel="noopener" class="btn-secondary" style="width:100%;">🛡️ Privacy Policy ↗</a>
+                        </div>
+                    </div>
+
+                    <!-- Game 1: Cycle Safari -->
+                    <div class="app-box" style="border-color: #A7F3D0;">
+                        <div>
+                            <div class="app-header">
+                                <div class="app-badge-icon" style="border: 1.5px solid #A7F3D0;">
+                                    <img src="cycle-icon.png" alt="Cycle Safari Game Icon" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><defs><linearGradient id=%22s%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%2338BDF8%22/><stop offset=%22100%25%22 stop-color=%22%2322C55E%22/></linearGradient></defs><rect width=%22100%22 height=%22100%22 fill=%22url(%23s)%22/><text x=%2250%22 y=%2264%22 font-size=%2246%22 text-anchor=%22middle%22>🚴</text></svg>';">
+                                </div>
+                                <div>
+                                    <span style="display:inline-block; background:#FFEDD5; color:#C2410C; font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:4px;">🎮 UPCOMING GAME</span>
+                                    <h3 style="margin:0; color:#0F172A; font-size:17px;">Cycle Safari: Hill &amp; Village Ride</h3>
+                                    <span style="font-size:11px; color:#059669; font-weight:600;">com.nrc.cyclesafari • Arcade &amp; Adventure</span>
+                                </div>
+                            </div>
+                            <p style="font-size:13.5px; margin-top:12px;">Experience an exciting cycling adventure across lush green hills, wooden village bridges, and scenic countryside trails! Balance your mountain bike over steep slopes, collect coins, and unlock cool cycles in this offline physics ride game.</p>
+                            <ul class="app-features" style="margin-top:12px;">
+                                <li>✓ Hill &amp; Village Trails</li>
+                                <li>✓ Wooden Bridges &amp; Slopes</li>
+                                <li>✓ Coins &amp; Bike Upgrades</li>
+                                <li>✓ Scenic Trail Environments</li>
+                                <li>✓ 100% Offline Gameplay</li>
+                            </ul>
+                        </div>
+                        <div class="app-links">
+                            <div style="width:100%; background:#ECFDF5; border:1px dashed #10B981; padding:10px; border-radius:10px; text-align:center; font-size:12px; color:#065F46; font-weight:700;">🚴‍♂️ In Development — Coming Soon to App Stores</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT US PAGE -->
+        <section id="page-about" class="page-section">
+            <div class="doc-card">
+                <h2>About TechnovaPlus &amp; NRC Periya Developers</h2>
+                <p>Welcome to <strong>TechnovaPlus</strong>, an independent global technology publication and mobile software showcase operated by <strong>NRC Periya Developers</strong>.</p>
+                <h3>Our Mission</h3>
+                <p>Our goal is to make modern technology simple, accessible, and safe for everyday users around the world. Through our daily editorial coverage, we break down complex topics in artificial intelligence, mobile operating systems, cybersecurity threats, and digital document workflows into clear, actionable guides.</p>
+                <h3>What We Cover</h3>
+                <ul>
+                    <li><strong>AI &amp; Startups:</strong> Practical ways on-device AI, neural processors, and emerging software tools shape everyday productivity.</li>
+                    <li><strong>Mobile Ecosystems (Android &amp; iOS):</strong> Operating system updates, hidden productivity features, and battery/performance optimization.</li>
+                    <li><strong>Cybersecurity &amp; Digital Safety:</strong> Protecting personal data against phishing links, malicious QR codes, and unsafe public networks.</li>
+                    <li><strong>Offline Mobile Utilities:</strong> Developing privacy-first Android applications that process documents and barcodes locally on your device.</li>
+                </ul>
+                <h3>Editorial Standards</h3>
+                <p>Every guide and news article published on TechnovaPlus is researched and written to provide genuine, accurate value to readers. We do not publish misleading clickbait or unverified software claims.</p>
+            </div>
+        </section>
+
+        <!-- 5. PRIVACY POLICY PAGE (GOOGLE ADSENSE COMPLIANT) -->
+        <section id="page-privacy" class="page-section">
+            <div class="doc-card">
+                <h2>Privacy Policy</h2>
+                <p><strong>Last Updated:</strong> December 2026</p>
+                <p>At <strong>TechnovaPlus</strong> (operated by NRC Periya Developers), accessible from <strong>https://technovaplus.github.io</strong>, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by TechnovaPlus and how we use it.</p>
+
+                <h3>1. Log Files &amp; Analytics</h3>
+                <p>TechnovaPlus follows a standard procedure of using log files. These files log visitors when they visit websites. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable.</p>
+
+                <h3>2. Cookies and Web Beacons</h3>
+                <p>Like any other website, TechnovaPlus uses "cookies". These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.</p>
+
+                <h3>3. Google DoubleClick DART Cookie &amp; Google AdSense</h3>
+                <p>Google is one of the third-party vendors on our site. It also uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to our website and other sites on the internet. However, visitors may choose to decline the use of DART cookies by visiting the Google ad and content network Privacy Policy at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">https://policies.google.com/technologies/ads</a>.</p>
+
+                <h3>4. Advertising Partners Privacy Policies</h3>
+                <p>Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on TechnovaPlus, which are sent directly to users' browsers. They automatically receive your IP address when this occurs. These technologies are used to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.</p>
+                <p>Note that TechnovaPlus has no access to or control over these cookies that are used by third-party advertisers.</p>
+
+                <h3>5. Children's Information</h3>
+                <p>TechnovaPlus does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will promptly remove such information.</p>
+
+                <h3>6. Contact Us</h3>
+                <p>If you have additional questions or require more information about our Privacy Policy, do not hesitate to contact us via email at <strong>nrcperiyadevelopers@gmail.com</strong>.</p>
+            </div>
+        </section>
+
+        <!-- 6. TERMS & CONDITIONS PAGE -->
+        <section id="page-terms" class="page-section">
+            <div class="doc-card">
+                <h2>Terms and Conditions</h2>
+                <p><strong>Effective Date:</strong> December 2026</p>
+                <p>By accessing this website (<strong>TechnovaPlus</strong>), you accept these terms and conditions in full. Do not continue to use TechnovaPlus if you do not accept all of the terms and conditions stated on this page.</p>
+
+                <h3>1. Intellectual Property Rights</h3>
+                <p>Unless otherwise stated, NRC Periya Developers and/or its licensors own the intellectual property rights for all original articles, tutorials, graphics, and software descriptions published on TechnovaPlus. All intellectual property rights are reserved.</p>
+
+                <h3>2. Informational Purpose Only</h3>
+                <p>All technology articles, tutorials, and cybersecurity tips published on this site are provided for general educational and informational purposes only. While we strive to keep information accurate and up to date, software interfaces and OS settings may change over time.</p>
+
+                <h3>3. External Links &amp; Third-Party Ads</h3>
+                <p>Our website may contain links to external app stores, official developer resources, and third-party advertisements (such as Google AdSense). We do not endorse or assume responsibility for the content or practices of third-party external websites.</p>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT US PAGE -->
+        <section id="page-contact" class="page-section">
+            <div class="doc-card">
+                <h2>Contact Us</h2>
+                <p>Have a tech tip, editorial feedback, business inquiry, or support question regarding our Android apps? Reach out to our team anytime.</p>
+                <p><strong>Official Support Email:</strong> <a href="mailto:nrcperiyadevelopers@gmail.com">nrcperiyadevelopers@gmail.com</a><br>
+                <strong>Developer Studio:</strong> NRC Periya Developers</p>
+
+                <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                    <input type="text" id="contactName" placeholder="Your Full Name" required>
+                    <input type="email" id="contactEmail" placeholder="Your Email Address" required>
+                    <input type="text" id="contactSubject" placeholder="Subject (e.g., Tech News Tip / App Support)" required>
+                    <textarea id="contactMessage" rows="5" placeholder="Write your message here..." required></textarea>
+                    <button type="submit" class="btn-primary" style="align-self: flex-start;">Send Message</button>
+                    <div id="formStatus" class="form-status">Thank you! Your message has been prepared. You can also email us directly at nrcperiyadevelopers@gmail.com.</div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <strong style="color:#0F172A; font-size:16px;">TechnovaPlus</strong>
+                <p style="font-size:13px; color:var(--text-secondary); margin-top:4px;">© 2026 TechnovaPlus • NRC Periya Developers. All Rights Reserved.</p>
+            </div>
+            <div class="footer-links">
+                <a onclick="switchPage('news')">Latest News</a>
+                <a onclick="switchPage('apps')">Our Apps &amp; Games</a>
+                <a onclick="switchPage('about')">About Us</a>
+                <a onclick="switchPage('privacy')">Privacy Policy</a>
+                <a onclick="switchPage('terms')">Terms &amp; Conditions</a>
+                <a onclick="switchPage('contact')">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ============================================================================
+           HOW TO ADD A NEW ARTICLE IN 10 SECONDS:
+           1. Copy one { ... }, block below.
+           2. Paste it at the VERY TOP of the `articlesData` array (right after `[`).
+           3. Give it a unique `id` (e.g., 7, 8, 9...), update `category`, `title`,
+              `date`, `readTime`, `excerpt`, and `content`.
+           4. Save! It will automatically become the Main Lead Story & top of Latest News!
+           ============================================================================ */
+        const articlesData = [
+            {
+                id: 1,
+                category: "AI & Startups",
+                title: "On-Device AI vs. Cloud AI: Why Local Neural Processing Is Redefining Mobile Privacy",
+                author: "TechnovaPlus Editorial",
+                date: "December 14, 2026",
+                readTime: "5 min read",
+                icon: "🤖",
+                gradient: "linear-gradient(135deg, #065F46 0%, #059669 100%)",
+                excerpt: "Next-generation smartphone chips now run OCR, document edge detection, and smart assistants completely offline—keeping sensitive files off external cloud servers.",
+                content: `
+                    <p>For the past decade, almost every intelligent feature on a smartphone required an active internet connection to transmit data to a remote cloud server. Today, a decisive architectural shift is underway across the global mobile industry: <strong>On-Device AI</strong> is bringing high-speed machine learning directly onto your phone's local neural engine.</p>
+                    <h3>Why Local Processing Matters for Everyday Users</h3>
+                    <p>When you scan a sensitive tax receipt, medical record, or personal identification card using a cloud-dependent app, that image travels across external networks to third-party servers. With on-device vision models, every pixel remains strictly inside your smartphone's encrypted local storage.</p>
+                    <h3>Key Advantages of Offline Mobile AI</h3>
+                    <ul>
+                        <li><strong>Zero Cloud Exposure:</strong> Personal documents and extracted text never leave your device, dramatically reducing data breach risks.</li>
+                        <li><strong>Instant Zero-Latency Speed:</strong> Without waiting for network uploads and downloads, edge detection and Optical Character Recognition (OCR) complete in milliseconds.</li>
+                        <li><strong>Reliable Anywhere:</strong> Whether you are on a flight, inside an underground office, or traveling internationally without roaming data, local tools work without interruption.</li>
+                    </ul>
+                    <p>As mobile processors continue to pack stronger NPUs (Neural Processing Units), privacy-first users are increasingly favoring local-first utilities for scanning, barcode decoding, and everyday document workflows.</p>
+                `
+            },
+            {
+                id: 2,
+                category: "Cybersecurity",
+                title: "What Is Quishing? How to Spot Fake QR Code Stickers Before You Scan in 2026",
+                author: "TechnovaPlus Security Desk",
+                date: "December 14, 2026",
+                readTime: "4 min read",
+                icon: "🛡️",
+                gradient: "linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)",
+                excerpt: "Security researchers warn that attackers are placing malicious QR stickers over public EV chargers, parking meters, and café menus. Here is how to verify every link safely.",
+                content: `
+                    <p>QR codes have become a universal bridge between physical spaces and digital services—from contactless restaurant menus and transit passes to instant peer-to-peer payments. However, cybersecurity teams worldwide have flagged a surge in <strong>"Quishing" (QR Code Phishing)</strong>.</p>
+                    <h3>How QR Code Phishing Works</h3>
+                    <p>Unlike traditional email phishing where spam filters can inspect suspicious URLs, a QR code conceals its destination web address inside a visual matrix. Attackers print counterfeit QR stickers and place them directly over legitimate signs at parking meters, EV charging stations, or delivery parcels.</p>
+                    <h3>5 Practical Rules to Stay Protected</h3>
+                    <ul>
+                        <li><strong>Always Preview the Decoded URL:</strong> Use a dedicated QR scanner that clearly displays the full destination URL before launching your web browser.</li>
+                        <li><strong>Check for Physical Stickers:</strong> Before scanning a QR code in public, inspect the surface to make sure a sticker hasn't been pasted over the original print.</li>
+                        <li><strong>Watch Out for Shortened Links:</strong> Exercise caution when a payment or login QR code redirects through unfamiliar URL shorteners.</li>
+                        <li><strong>Never Enter Credentials Immediately:</strong> Legitimate public QR codes rarely ask you to sign into banking or primary email accounts right after scanning.</li>
+                        <li><strong>Keep OS Security Patches Current:</strong> Modern Android and iOS browser protections block many known phishing domains automatically.</li>
+                    </ul>
+                    <p>Taking two extra seconds to verify the decoded link before tapping prevents almost all QR-based social engineering attacks.</p>
+                `
+            },
+            {
+                id: 3,
+                category: "How-To Guides",
+                title: "How to Combine Front and Back of an ID Card onto a Single A4 PDF Page on Android",
+                author: "TechnovaPlus Guides",
+                date: "December 13, 2026",
+                readTime: "3 min read",
+                icon: "🪪",
+                gradient: "linear-gradient(135deg, #1D4ED8 0%, #3B82F6 100%)",
+                excerpt: "Stop wasting paper or struggling with desktop image editors. Here is the fastest mobile workflow to align both sides of any ID card onto one clean, print-ready A4 sheet.",
+                content: `
+                    <p>Whether you are submitting documents for a bank account, university admission, visa application, or onboarding verification, institutions routinely require both the front and back of your ID card arranged neatly on a single page.</p>
+                    <h3>Why Standard Camera Photos Fall Short</h3>
+                    <p>Snapping two separate photos with a default camera app introduces harsh shadows, skewed perspective angles, and oversized image files that frequently fail online portal upload limits.</p>
+                    <h3>Step-by-Step Mobile Workflow</h3>
+                    <ul>
+                        <li><strong>Step 1:</strong> Place your identification card on a flat, well-lit surface with a clean contrasting background.</li>
+                        <li><strong>Step 2:</strong> Open a dedicated 2-in-1 ID Card scanner mode on your phone and capture the front side first so perspective auto-crop aligns the edges.</li>
+                        <li><strong>Step 3:</strong> Flip the card over and capture the back side in the second slot.</li>
+                        <li><strong>Step 4:</strong> Export the combined layout directly as a standard A4 PDF—perfectly centered and proportioned for instant printing or digital upload.</li>
+                    </ul>
+                    <p>This streamlined process saves paper, keeps text sharp, and gives your documents a clean, professional finish.</p>
+                `
+            },
+            {
+                id: 4,
+                category: "Mobile & OS",
+                title: "7 Hidden Android Settings That Dramatically Extend Battery Life Without Slowing Your Phone",
+                author: "TechnovaPlus Mobile Lab",
+                date: "December 12, 2026",
+                readTime: "4 min read",
+                icon: "🔋",
+                gradient: "linear-gradient(135deg, #B45309 0%, #D97706 100%)",
+                excerpt: "Constant background Wi-Fi scanning, location pings, and unoptimized apps quietly drain up to 30% of daily battery. Adjust these seven built-in controls in two minutes.",
+                content: `
+                    <p>Even modern smartphones equipped with 5,000mAh batteries can struggle to reach bedtime when background radios and unoptimized apps wake the processor repeatedly. Fortunately, Android includes built-in controls to curb silent drain without sacrificing everyday speed.</p>
+                    <h3>Top 7 Battery-Saving Adjustments</h3>
+                    <ul>
+                        <li><strong>1. Turn Off Background Wi-Fi &amp; Bluetooth Scanning:</strong> Open <em>Settings → Location → Location Services</em> and disable background Wi-Fi and Bluetooth scanning.</li>
+                        <li><strong>2. Keep Adaptive Battery Enabled:</strong> Allow Android's on-device model to restrict background wake-ups for rarely used apps.</li>
+                        <li><strong>3. Use True Dark Mode on OLED Screens:</strong> Dark pixels switch off individually on AMOLED panels, cutting display power draw during reading.</li>
+                        <li><strong>4. Restrict High-Drain Social Apps:</strong> Long-press heavy apps, open <em>App Info → Battery</em>, and choose <em>Restricted</em> if you don't need instant background polling.</li>
+                        <li><strong>5. Set Screen Timeout to 30 Seconds:</strong> Preventing your screen from idling on a desk saves substantial battery across a full week.</li>
+                        <li><strong>6. Prefer 4G/LTE in Weak 5G Zones:</strong> When 5G signal bars are low, your modem boosts transmission power; locking 4G indoors stabilizes standby life.</li>
+                        <li><strong>7. Choose Lightweight Native Utilities:</strong> Replace bloated multi-service apps with focused offline tools that don't run persistent background daemons.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 5,
+                category: "How-To Guides",
+                title: "How to Compress a PDF Below 100KB on Your Phone Without Blurring Small Text",
+                author: "TechnovaPlus Guides",
+                date: "December 11, 2026",
+                readTime: "4 min read",
+                icon: "📉",
+                gradient: "linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%)",
+                excerpt: "Online job applications, scholarship portals, and government forms often enforce strict 100KB or 200KB file size caps. Learn how document-aware compression keeps letters crisp.",
+                content: `
+                    <p>Few error messages are more frustrating during an online application than: <em>"Uploaded file exceeds maximum allowed size of 100KB."</em> Uncompressed smartphone scans routinely weigh 3MB to 5MB per page due to high-resolution camera sensors.</p>
+                    <h3>Why Naive Image Resizing Ruins Readability</h3>
+                    <p>Simply downscaling pixel dimensions indiscriminately makes small print blurry and unreadable. Smart document compression optimizes color bit-depth, strips redundant metadata, and enhances black-and-white text contrast so characters stay razor-sharp while file weight drops by over 90%.</p>
+                    <h3>Best Practices for Compact, Crisp PDFs</h3>
+                    <ul>
+                        <li><strong>Crop Tightly to Document Edges:</strong> Trim away surrounding desk background before generating the PDF.</li>
+                        <li><strong>Apply a Document / Grayscale Filter:</strong> Removing unnecessary background color noise dramatically reduces file size while improving legibility.</li>
+                        <li><strong>Compress Locally Offline:</strong> Use an offline PDF compressor to fine-tune quality levels until your document meets the exact KB limit required.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 6,
+                category: "Mobile & OS",
+                title: "How to Scan a QR Code from a Screenshot on Your Phone Without Needing a Second Device",
+                author: "TechnovaPlus Mobile Lab",
+                date: "December 10, 2026",
+                readTime: "3 min read",
+                icon: "📲",
+                gradient: "linear-gradient(135deg, #0369A1 0%, #0284C7 100%)",
+                excerpt: "Received an event ticket, payment QR, or Wi-Fi pass inside a chat message? Here is how built-in gallery QR decoding extracts links offline in seconds.",
+                content: `
+                    <p>It happens every day: someone sends a QR code to you via WhatsApp, Telegram, or email, leaving you wondering how to point your phone's camera at your own display.</p>
+                    <h3>Decoding Directly from Your Photo Gallery</h3>
+                    <p>You never need a second phone or laptop to scan a QR code saved on your device. Modern vision libraries read QR codes, product barcodes, and boarding passes directly from stored PNG or JPG screenshots.</p>
+                    <h3>Quick 3-Step Method</h3>
+                    <ul>
+                        <li><strong>Step 1:</strong> Save the shared image or capture a quick screenshot of the QR code on your screen.</li>
+                        <li><strong>Step 2:</strong> Open your QR scanner app and select <strong>"Scan from Gallery"</strong>.</li>
+                        <li><strong>Step 3:</strong> Pick the screenshot—the decoder immediately extracts the URL, Wi-Fi credentials, or text so you can inspect and open it safely.</li>
+                    </ul>
+                    <p>This offline workflow works anywhere and takes under three seconds.</p>
+                `
+            }
+        ];
+
+        let currentCategory = 'All';
+
+        // Switch active top-level view
+        function switchPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById('page-' + pageName);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.page === pageName);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Category filter pills
+        function filterCategory(category, btnElement) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-pill').forEach(pill => pill.classList.remove('active'));
+            btnElement.classList.add('active');
+            renderNewsFeed();
+        }
+
+        // Render TechCrunch-style Hero (Lead Story + Side Headlines)
+        function renderEditorialHero() {
+            const heroEl = document.getElementById('editorialHero');
+            if (!articlesData.length) return;
+
+            // Update top ticker with latest story
+            const tickerEl = document.getElementById('tickerHeadline');
+            if (tickerEl) {
+                tickerEl.textContent = articlesData[0].title;
+                tickerEl.onclick = () => openArticle(articlesData[0].id);
+            }
+
+            const lead = articlesData[0];
+            const sideStories = articlesData.slice(1, 5);
+
+            heroEl.innerHTML = `
+                <article class="lead-story" onclick="openArticle(${lead.id})">
+                    <div class="lead-visual" style="background: ${lead.gradient};">
+                        <span class="visual-badge">Featured Lead • ${lead.category}</span>
+                        <span class="visual-icon">${lead.icon}</span>
+                    </div>
+                    <span class="cat-kicker">${lead.category}</span>
+                    <h2 class="lead-title">${lead.title}</h2>
+                    <p class="lead-excerpt">${lead.excerpt}</p>
+                    <div class="story-byline">By <strong>${lead.author}</strong> • ${lead.date} • ${lead.readTime}</div>
+                </article>
+
+                <div class="side-headlines">
+                    <div>
+                        <div class="side-headlines-header">Top Headlines</div>
+                        ${sideStories.map(story => `
+                            <article class="side-headline-item" onclick="openArticle(${story.id})">
+                                <span class="cat-kicker">${story.category}</span>
+                                <h3>${story.title}</h3>
+                                <div class="story-byline">${story.author} • ${story.readTime}</div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Chronological "The Latest" Stream
+        function renderNewsFeed() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const container = document.getElementById('latestFeedContainer');
+
+            const filtered = articlesData.filter(art => {
+                const matchesCat = currentCategory === 'All' || art.category === currentCategory;
+                const matchesSearch = art.title.toLowerCase().includes(query) ||
+                                      art.excerpt.toLowerCase().includes(query) ||
+                                      art.category.toLowerCase().includes(query);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="background:#FFF; border:1px solid #E2E8F0; border-radius:14px; text-align:center; padding:40px; color:#64748B;">No articles found matching your search or filter.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(art => `
+                <article class="feed-row" onclick="openArticle(${art.id})">
+                    <div class="feed-thumb" style="background: ${art.gradient};">
+                        <span class="visual-badge" style="font-size:10px; padding:3px 8px;">${art.category}</span>
+                        <span class="feed-thumb-icon">${art.icon}</span>
+                    </div>
+                    <div class="feed-content">
+                        <span class="cat-kicker">${art.category}</span>
+                        <h3 class="feed-title">${art.title}</h3>
+                        <p class="feed-excerpt">${art.excerpt}</p>
+                        <div class="story-byline">By <strong>${art.author}</strong> • ${art.date} • ${art.readTime}</div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Render Numbered "Most Popular" Sidebar Lists
+        function renderPopularLists() {
+            const topFive = articlesData.slice(0, 5);
+            const html = topFive.map((art, index) => `
+                <li class="popular-item" onclick="openArticle(${art.id})">
+                    <span class="popular-num">${index + 1}</span>
+                    <div>
+                        <h4>${art.title}</h4>
+                        <div class="story-byline" style="margin-top:4px;">${art.category} • ${art.readTime}</div>
+                    </div>
+                </li>
+            `).join('');
+
+            const mainPop = document.getElementById('popularListContainer');
+            const readerPop = document.getElementById('readerPopularContainer');
+            if (mainPop) mainPop.innerHTML = html;
+            if (readerPop) readerPop.innerHTML = html;
+        }
+
+        // Open Full Article Reader View
+        function openArticle(id) {
+            const art = articlesData.find(a => a.id === id);
+            if (!art) return;
+
+            document.getElementById('readerBody').innerHTML = `
+                <span class="cat-kicker" style="font-size:13px;">${art.category}</span>
+                <h1 class="reader-title">${art.title}</h1>
+                <div class="reader-meta">By <strong>${art.author}</strong> • Published ${art.date} • ${art.readTime}</div>
+                <div class="lead-visual" style="background: ${art.gradient}; height: 210px; margin-bottom: 24px;">
+                    <span class="visual-badge">${art.category}</span>
+                    <span class="visual-icon">${art.icon}</span>
+                </div>
+                <div class="reader-content">
+                    ${art.content}
+                </div>
+            `;
+
+            switchPage('reader');
+        }
+
+        // Handle Contact Form Submission
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            document.getElementById('formStatus').style.display = 'block';
+            window.location.href = `mailto:nrcperiyadevelopers@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("From: " + name + "\n\n" + message)}`;
+        }
+
+        // Initialize Newsroom on Load
+        renderEditorialHero();
+        renderNewsFeed();
+        renderPopularLists();
+    </script>
+</body>
+</html>
